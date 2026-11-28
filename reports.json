@@ -149,7 +149,7 @@
   {
     "title": "Silver Miners: Extreme Breadth and the Limits of Market-Bottom Signals",
     "date": "2026-11-07",
-    "universe": "SIL–SILJ",
+    "universe": "SIL-SILJ",
     "summary": "SIL and SILJ rebounded after extreme MA200 breadth weakness. Across 18 completed historical signals, medium-term returns were often positive, but matched comparisons and stricter event separation weaken the predictive case. The study examines 2012–2026 historical episodes and includes the complete interactive ranking of 98 instruments as of November 6, 2026.",
     "url": "studies/2026-11-07-silver-breadth-history/index.html"
   },
@@ -170,7 +170,7 @@
   {
     "title": "Silver Miners: Just Six Securities Remain Above Their 200-Day Moving Average",
     "date": "2026-10-31",
-    "universe": "SIL–SILJ",
+    "universe": "SIL-SILJ",
     "summary": "Across 98 tracked SIL–SILJ instruments, just six of 97 with valid data remain above MA200 on October 30. The 6.19% breadth reading recalls late-2023 bear-market lows, while median 52-week drawdown reaches −46.94%. Explore volume, historical context and the complete searchable nine-column ranking.",
     "url": "studies/2026-10-30-sil-silj/index.html"
   },
@@ -212,7 +212,7 @@
   {
     "title": "Silver Miners: Historic Breadth Breakdown and Widening Underperformance",
     "date": "2026-10-26",
-    "universe": "SIL–SILJ",
+    "universe": "SIL-SILJ",
     "summary": "Across 98 SIL–SILJ instruments, 95.9% declined during October 16–23, 2026. MA200 participation fell to 12.37%, the lowest of 152 weekly observations, while the median 52-week drawdown reached −41.49%. Mining equities substantially underperformed SLV, and signed volume remained deeply negative. Includes the complete 98-instrument interactive ranking.",
     "url": "studies/2026-10-26-sil-silj/index.html"
   },
@@ -247,7 +247,7 @@
   {
     "title": "GDX–GDXJ Miners: Extreme Breadth Deterioration and Broad Selling",
     "date": "2026-10-24",
-    "universe": "GDX–GDXJ",
+    "universe": "GDX-GDXJ",
     "summary": "Across 147 mining securities and reference ETFs, 94.6% fell in the week ending October 23. Only 13.7% remained above MA200, the second-lowest breadth reading in 152 weeks; drawdowns deepened and signed volume balance deteriorated. Explore the full nine-column interactive ranking.",
     "url": "studies/2026-10-24-gdx-gdxj/index.html"
   },
@@ -310,7 +310,7 @@
   {
     "title": "Silver Miners SIL–SILJ: Broad Selling Pressure and Deepening Drawdowns",
     "date": "2026-10-18",
-    "universe": "SIL–SILJ",
+    "universe": "SIL-SILJ",
     "summary": "Across 98 SIL–SILJ securities, 92.86% declined this week, only 26.80% remain above MA200, and 59.38% are more than 30% below 52-week highs. The median 20-session signed volume balance deteriorated to −21.26%. Full searchable 98-security ranking.",
     "url": "studies/2026-10-18-sil-silj/index.html"
   },
@@ -331,7 +331,7 @@
   {
     "title": "GDX–GDXJ Gold Miners: Breadth Collapses as the Correction Deepens",
     "date": "2026-10-17",
-    "universe": "GDX–GDXJ",
+    "universe": "GDX-GDXJ",
     "summary": "150 GDX–GDXJ securities: only 29.5% above MA200 after a 34.5-point four-week collapse in breadth. Median 52-week drawdown deepens to −29.8% and 20-session signed volume balance weakens to −14.0%. Full searchable 150-security ranking.",
     "url": "studies/2026-10-17-gdx-gdxj/index.html"
   },
@@ -394,7 +394,7 @@
   {
     "title": "GDX–GDXJ: Selling Pressure Eases, but Market Breadth Keeps Deteriorating",
     "date": "2026-10-10",
-    "universe": "GDX–GDXJ",
+    "universe": "GDX-GDXJ",
     "summary": "150 mining securities analyzed through October 9. Only 36.9% above MA200; 42.6% down over 30% from 52-week highs. Selling pressure eases, but volume confirmation remains elusive.",
     "url": "studies/2026-10-10-gdx-gdxj/index.html",
     "download": "studies/2026-10-10-gdx-gdxj/assets/Weekly_Analysis_GDX-GDXJ_20261009.xlsx"
@@ -441,7 +441,7 @@
   {
     "title": "SIL–SILJ: Silver Miners Deep in Correction Territory. Are the First Signs of Resilience Emerging?",
     "date": "2026-10-08",
-    "universe": "SIL–SILJ",
+    "universe": "SIL-SILJ",
     "summary": "98 securities analyzed through October 7: 27.8% above MA200 and median drawdown −35.8%. October 8 intraday resilience remains tentative. Complete 98-security ranking available online.",
     "url": "studies/2026-10-08-sil-silj/index.html",
     "download": "studies/2026-10-08-sil-silj/assets/Weekly_Analysis_SIL_SILJ_20261007.xlsx"
