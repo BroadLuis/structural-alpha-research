@@ -165,4 +165,35 @@
       }
     });
   }
+
+  /* ---------- breadth panel: figures from assets/breadth-panel.json ----------
+     Weekly update = edit that JSON only (values from the global scanner
+     analysis). Static cards in index.html are the no-JS/fetch fallback. */
+  var panelGrid = document.getElementById("breadth-panel-grid");
+  if (panelGrid && window.fetch) {
+    var esc = function (s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    };
+    fetch(up + "assets/breadth-panel.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.universes) || !data.universes.length) return;
+        panelGrid.innerHTML = data.universes.map(function (u) {
+          var ma = Number(u.above_ma200_pct), vol = Number(u.positive_signed_volume_pct);
+          if (!isFinite(ma) || !isFinite(vol)) return "";
+          ma = Math.max(0, Math.min(100, ma)); vol = Math.max(0, Math.min(100, vol));
+          return '<article class="sa-uni"><h3><a href="' + esc(u.hub || "#") + '">' + esc(u.name) + "</a></h3>" +
+            '<span class="sa-uni-date">Data through ' + esc(data.data_through || "") + "</span>" +
+            '<div class="sa-metric"><div class="sa-metric-head"><span>Above MA200</span><strong>' + ma.toFixed(2) + "%</strong></div>" +
+            '<div class="sa-bar"><i style="width:' + ma.toFixed(2) + '%"></i></div></div>' +
+            '<div class="sa-metric"><div class="sa-metric-head"><span>Positive signed volume</span><strong>' + vol.toFixed(2) + "%</strong></div>" +
+            '<div class="sa-bar sa-bar-vol"><i style="width:' + vol.toFixed(2) + '%"></i></div></div>' +
+            '<p style="margin:10px 0 0;font-size:.85rem"><a href="' + esc(u.source || "#") + '">' +
+            esc(u.source_label || "Latest study →") + "</a></p></article>";
+        }).join("");
+      })
+      .catch(function () { /* keep static fallback cards */ });
+  }
 })();

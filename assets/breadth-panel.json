@@ -1,0 +1,86 @@
+{
+  "update_procedure": "Weekly: take above_ma200_pct and positive_signed_volume_pct for each universe from the global market scanner analysis (cross-market table), update data_through, and push this file only. No individual universe study needs to be published. If a corrected universe study supersedes the scanner figure (e.g. Copper 10.00% vs scanner 11.00% on Dec 18, 2026), use the corrected figure and point source to it.",
+  "data_through": "Dec 18, 2026",
+  "universes": [
+    {
+      "name": "Gold miners GDX–GDXJ",
+      "hub": "gdx-gdxj/",
+      "source": "studies/2026-12-19-gdx-gdxj/index.html",
+      "source_label": "Latest study →",
+      "above_ma200_pct": 22.22,
+      "positive_signed_volume_pct": 66.21
+    },
+    {
+      "name": "Silver miners SIL–SILJ",
+      "hub": "sil-silj/",
+      "source": "studies/2026-12-19-sil-silj/index.html",
+      "source_label": "Latest study →",
+      "above_ma200_pct": 12.5,
+      "positive_signed_volume_pct": 57.73
+    },
+    {
+      "name": "Copper COPX–COPJ",
+      "hub": "copper/",
+      "source": "studies/2026-12-21-copper/index.html",
+      "source_label": "Latest study →",
+      "above_ma200_pct": 10.0,
+      "positive_signed_volume_pct": 56.44
+    },
+    {
+      "name": "Lithium",
+      "hub": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 0.0,
+      "positive_signed_volume_pct": 55.56
+    },
+    {
+      "name": "Uranium",
+      "hub": "uranium/",
+      "source": "studies/2026-12-19-uranium/index.html",
+      "source_label": "Latest study →",
+      "above_ma200_pct": 16.0,
+      "positive_signed_volume_pct": 67.11
+    },
+    {
+      "name": "Energy",
+      "hub": "energy/",
+      "source": "studies/2026-12-19-energy/index.html",
+      "source_label": "Latest study →",
+      "above_ma200_pct": 23.83,
+      "positive_signed_volume_pct": 69.07
+    },
+    {
+      "name": "Junior miners",
+      "hub": "junior/",
+      "source": "studies/2026-12-19-junior/index.html",
+      "source_label": "Latest study →",
+      "above_ma200_pct": 10.55,
+      "positive_signed_volume_pct": 49.69
+    },
+    {
+      "name": "MSCI ACWI global",
+      "hub": "msci-acwi/",
+      "source": "perspectives/2026-12-19-msci-acwi/index.html",
+      "source_label": "Latest study →",
+      "above_ma200_pct": 46.52,
+      "positive_signed_volume_pct": 60.98
+    },
+    {
+      "name": "S&P 500",
+      "hub": "sp500/",
+      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 49.7,
+      "positive_signed_volume_pct": 57.97
+    },
+    {
+      "name": "STOXX Europe 600",
+      "hub": "stoxx600/",
+      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 59.08,
+      "positive_signed_volume_pct": 65.51
+    }
+  ]
+}
