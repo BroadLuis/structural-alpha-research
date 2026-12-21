@@ -59,6 +59,14 @@
       "positive_signed_volume_pct": 49.69
     },
     {
+      "name": "US Banks",
+      "hub": "us-banks/",
+      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 1.35,
+      "positive_signed_volume_pct": 1.35
+    },
+    {
       "name": "MSCI ACWI global",
       "hub": "msci-acwi/",
       "source": "perspectives/2026-12-19-msci-acwi/index.html",
@@ -73,6 +81,14 @@
       "source_label": "Global scanner →",
       "above_ma200_pct": 49.7,
       "positive_signed_volume_pct": 57.97
+    },
+    {
+      "name": "Nasdaq 100",
+      "hub": "nasdaq100/",
+      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 49.49,
+      "positive_signed_volume_pct": 61.76
     },
     {
       "name": "STOXX Europe 600",
