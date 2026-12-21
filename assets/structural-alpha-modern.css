@@ -1,0 +1,115 @@
+/* Structural Alpha Research — modern design system (ivory editorial identity).
+   Shared layer injected on every page. Presentation only: no content, data,
+   ranking or chart is altered by this stylesheet. */
+:root{
+  --sa-ivory:#f7f2e7; --sa-paper:#fffdf7; --sa-ink:#2b2620; --sa-graphite:#3a3f45;
+  --sa-gold:#a58147; --sa-gold-dark:#80602f; --sa-line:#e1dbd0; --sa-muted:#6f6a5f;
+  --sa-radius:14px; --sa-shadow:0 6px 22px rgba(43,38,32,.08);
+  --sa-serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sa-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sa-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{font-family:var(--sa-serif);letter-spacing:-.01em}
+img,svg{max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:2px solid var(--sa-gold);outline-offset:2px;border-radius:4px}
+::selection{background:#e9dcc0}
+
+/* ---- Sticky top navigation (injected) ---- */
+.sa-topbar{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:18px;
+  padding:8px clamp(14px,4vw,36px);background:rgba(247,242,231,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--sa-line);font-family:var(--sa-sans)}
+.sa-topbar .sa-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--sa-ink);
+  font-family:var(--sa-serif);font-weight:700;font-size:1.02rem;white-space:nowrap}
+.sa-topbar .sa-brand img{width:34px;height:34px;border-radius:50%;border:1px solid var(--sa-gold);background:var(--sa-ivory)}
+.sa-topbar nav{display:flex;align-items:center;gap:16px;margin-left:auto;flex-wrap:wrap}
+.sa-topbar nav a{color:var(--sa-graphite);text-decoration:none;font-size:.92rem;font-weight:600}
+.sa-topbar nav a:hover{color:var(--sa-gold-dark);text-decoration:underline}
+.sa-theme-btn{border:1px solid var(--sa-gold);background:transparent;color:var(--sa-ink);
+  border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;font-weight:650;cursor:pointer}
+.sa-theme-btn:hover{background:#efe6d2}
+[data-theme="dark"] .sa-topbar{background:rgba(32,29,24,.92);border-bottom-color:#514c43}
+[data-theme="dark"] .sa-topbar .sa-brand{color:#f0e8d8}
+[data-theme="dark"] .sa-topbar nav a{color:#d8cfba}
+[data-theme="dark"] .sa-theme-btn{color:#f0e8d8}
+[data-theme="dark"] .sa-theme-btn:hover{background:#3a342a}
+/* The injected bar replaces each page's legacy top row; hero/H1 stay untouched. */
+header .top{display:none!important}
+
+/* ---- Mobile bottom navigation (injected) ---- */
+.sa-bottomnav{display:none}
+@media(max-width:720px){
+  .sa-topbar nav a.sa-hide-mobile{display:none}
+  .sa-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;
+    background:rgba(247,242,231,.96);backdrop-filter:blur(10px);border-top:1px solid var(--sa-line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .sa-bottomnav a{flex:1;text-align:center;text-decoration:none;color:var(--sa-graphite);
+    font-size:.78rem;font-weight:650;padding:6px 2px;border-radius:10px}
+  .sa-bottomnav a:active{background:#efe6d2}
+  [data-theme="dark"] .sa-bottomnav{background:rgba(32,29,24,.96);border-top-color:#514c43}
+  [data-theme="dark"] .sa-bottomnav a{color:#d8cfba}
+  body{padding-bottom:64px}
+}
+
+/* ---- Freshness + share (injected on studies/hubs) ---- */
+.sa-meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+.sa-fresh{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--sa-gold-dark);border:1px solid var(--sa-gold);border-radius:999px;padding:4px 12px;background:var(--sa-paper)}
+[data-theme="dark"] .sa-fresh{background:#292d2e;color:#e1c28c}
+.sa-share-x{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:.88rem;
+  color:#fff;background:#14171a;border-radius:999px;padding:7px 16px}
+.sa-share-x:hover{background:#2b2620;text-decoration:none}
+[data-theme="dark"] .sa-share-x{background:#e9e2d2;color:#14171a}
+
+/* ---- Cards & panels: one system everywhere ---- */
+.report-card,.featured-card,.kpi,.panel,.topic,.perspective-row,.card{
+  border-radius:var(--sa-radius)!important}
+.report-card,.featured-card,.topic{box-shadow:var(--sa-shadow);transition:transform .15s ease,box-shadow .15s ease}
+.report-card:hover,.featured-card:hover,.topic:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(43,38,32,.13)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .report-card,.featured-card,.topic{transition:none}
+  .report-card:hover,.featured-card:hover,.topic:hover{transform:none}
+}
+
+/* ---- Homepage breadth panel ---- */
+.sa-panel{background:var(--sa-paper);border:1px solid var(--sa-line);border-radius:var(--sa-radius);
+  box-shadow:var(--sa-shadow);padding:22px clamp(16px,3vw,28px);margin:28px 0}
+[data-theme="dark"] .sa-panel{background:#242019;border-color:#514c43}
+.sa-panel h2{margin:2px 0 4px;font-size:1.45rem}
+.sa-panel .sa-panel-note{color:var(--sa-muted);font-size:.9rem;margin:0 0 16px}
+[data-theme="dark"] .sa-panel .sa-panel-note{color:#c6b8a2}
+.sa-panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.sa-uni{border:1px solid var(--sa-line);border-radius:12px;padding:14px 16px;background:var(--sa-ivory)}
+[data-theme="dark"] .sa-uni{background:#2b2620;border-color:#514c43}
+.sa-uni h3{margin:0 0 2px;font-size:1rem;font-family:var(--sa-sans)}
+.sa-uni h3 a{color:inherit;text-decoration:none}
+.sa-uni h3 a:hover{text-decoration:underline;color:var(--sa-gold-dark)}
+.sa-uni .sa-uni-date{font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sa-gold-dark)}
+[data-theme="dark"] .sa-uni .sa-uni-date{color:#e1c28c}
+.sa-metric{margin-top:10px}
+.sa-metric .sa-metric-head{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sa-muted)}
+[data-theme="dark"] .sa-metric .sa-metric-head{color:#c6b8a2}
+.sa-metric .sa-metric-head strong{color:inherit;font-size:.95rem}
+.sa-bar{height:7px;border-radius:99px;background:#e7dfcd;margin-top:4px;overflow:hidden;position:relative}
+[data-theme="dark"] .sa-bar{background:#453e31}
+.sa-bar i{display:block;height:100%;border-radius:99px;background:var(--sa-gold)}
+.sa-bar.sa-bar-vol i{background:var(--sa-graphite)}
+[data-theme="dark"] .sa-bar.sa-bar-vol i{background:#b9c4cf}
+.sa-panel-foot{margin:14px 0 0;font-size:.82rem;color:var(--sa-muted)}
+[data-theme="dark"] .sa-panel-foot{color:#c6b8a2}
+
+/* ---- Featured-card sparkline (injected) ---- */
+.sa-spark{margin:10px 0 4px}
+.sa-spark svg{display:block;width:100%;height:44px}
+.sa-spark figcaption{font-size:.76rem;color:var(--sa-muted);margin-top:3px}
+[data-theme="dark"] .sa-spark figcaption{color:#c6b8a2}
+
+/* ---- Library controls polish ---- */
+#research .controls input,#research .controls select,#sort{
+  border-radius:10px!important;padding:11px 14px!important;font:inherit}
+.sa-clear{border:1px solid var(--sa-gold);background:transparent;color:inherit;border-radius:10px;
+  padding:11px 16px;font:inherit;font-weight:650;cursor:pointer}
+.sa-clear:hover{background:#efe6d2}
+[data-theme="dark"] .sa-clear:hover{background:#3a342a}
