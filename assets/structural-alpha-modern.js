@@ -1,6 +1,7 @@
 /* Structural Alpha Research — shared modern layer.
    Adds sticky navigation, mobile bottom nav, X share button, freshness badge,
-   featured-card breadth sparklines and library clear/shortcut helpers.
+   featured-card breadth sparklines, chart watermarks, breadth-panel
+   reading states and library clear/shortcut helpers.
    It never alters study content, data, rankings or charts. */
 (function () {
   "use strict";
@@ -103,6 +104,26 @@
     }
   }
 
+
+  /* ---------- chart watermark: signature on every chart ----------
+     Overlay sits in a strip reserved below the chart content (CSS adds
+     padding), so it never covers data, axes or labels. Future studies get
+     it automatically as long as charts use figure/div chart containers and
+     the page loads this layer. */
+  var chartSel = "figure.chart,figure.data-chart,figure.research-figure,figure.comparison," +
+    "figure.plot,figure.mini-chart,figure.technical,figure.graph,figure.breadth-figure," +
+    "figure.chart-figure,div.chart,div.graph,div.barplot,div.mini-chart";
+  document.querySelectorAll(chartSel).forEach(function (el) {
+    if (el.closest(".sa-watermarked") || el.querySelector(".sa-watermark")) return;
+    if (el.classList.contains("sa-spark")) return;
+    el.classList.add("sa-watermarked");
+    var wm = document.createElement("span");
+    wm.className = "sa-watermark";
+    wm.setAttribute("aria-hidden", "true");
+    wm.textContent = "structuralalpharesearch.net";
+    el.appendChild(wm);
+  });
+
   /* ---------- featured-card breadth sparklines (homepage) ----------
      Series are the published MA200-breadth polylines from each study's own
      Figure 2, normalized at build time. No values are invented. */
@@ -169,6 +190,17 @@
   /* ---------- breadth panel: figures from assets/breadth-panel.json ----------
      Weekly update = edit that JSON only (values from the global scanner
      analysis). Static cards in index.html are the no-JS/fetch fallback. */
+  /* Reading state rules (also published in methodology.html#reading-states):
+     Confirmed uptrend: breadth >= 50% and signed volume >= 55%.
+     Early repair: breadth < 35% and signed volume >= 55%.
+     Deterioration: signed volume < 45%, or breadth >= 50% with volume < 50%.
+     Otherwise: No clear signal. Computed here, never edited by hand. */
+  function readingState(ma, vol) {
+    if (ma >= 50 && vol >= 55) return ["confirmed", "Confirmed uptrend"];
+    if (ma < 35 && vol >= 55) return ["repair", "Early repair"];
+    if (vol < 45 || (ma >= 50 && vol < 50)) return ["deterioration", "Deterioration"];
+    return ["neutral", "No clear signal"];
+  }
   var panelGrid = document.getElementById("breadth-panel-grid");
   if (panelGrid && window.fetch) {
     var esc = function (s) {
@@ -185,7 +217,8 @@
           if (!isFinite(ma) || !isFinite(vol)) return "";
           ma = Math.max(0, Math.min(100, ma)); vol = Math.max(0, Math.min(100, vol));
           return '<article class="sa-uni"><h3><a href="' + esc(u.hub || "#") + '">' + esc(u.name) + "</a></h3>" +
-            '<span class="sa-uni-date">Data through ' + esc(data.data_through || "") + "</span>" +
+            '<span class="sa-uni-date">Data through ' + esc(data.data_through || "") + "</span><br>" +
+            '<span class="sa-state sa-state-' + readingState(ma, vol)[0] + '">' + readingState(ma, vol)[1] + "</span>" +
             '<div class="sa-metric"><div class="sa-metric-head"><span>Above MA200</span><strong>' + ma.toFixed(2) + "%</strong></div>" +
             '<div class="sa-bar"><i style="width:' + ma.toFixed(2) + '%"></i></div></div>' +
             '<div class="sa-metric"><div class="sa-metric-head"><span>Positive signed volume</span><strong>' + vol.toFixed(2) + "%</strong></div>" +

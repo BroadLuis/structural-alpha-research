@@ -1,5 +1,12 @@
 {
-  "update_procedure": "Weekly: take above_ma200_pct and positive_signed_volume_pct for each universe from the global market scanner analysis (cross-market table), update data_through, and push this file only. No individual universe study needs to be published. If a corrected universe study supersedes the scanner figure (e.g. Copper 10.00% vs scanner 11.00% on Dec 18, 2026), use the corrected figure and point source to it.",
+  "update_procedure": "Weekly: take above_ma200_pct and positive_signed_volume_pct for each universe from the global market scanner analysis (cross-market table), update data_through, and push this file only. No individual universe study needs to be published. If a corrected universe study supersedes the scanner figure (e.g. Copper 10.00% vs scanner 11.00% on Dec 18, 2026), use the corrected figure and point source to it. The reading state on each card is computed automatically in structural-alpha-modern.js from the two percentages; never add it by hand. Static fallback cards in index.html should be refreshed to match when convenient.",
+  "reading_state_rules": {
+    "confirmed_uptrend": "above_ma200_pct >= 50 and positive_signed_volume_pct >= 55",
+    "early_repair": "above_ma200_pct < 35 and positive_signed_volume_pct >= 55",
+    "deterioration": "positive_signed_volume_pct < 45, or above_ma200_pct >= 50 with positive_signed_volume_pct < 50",
+    "no_clear_signal": "all other combinations",
+    "note": "Rules are published for readers at methodology.html#reading-states."
+  },
   "data_through": "Dec 18, 2026",
   "universes": [
     {
