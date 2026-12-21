@@ -42,12 +42,12 @@ header .top{display:none!important}
 @media(max-width:720px){
   /* One compact row: avatar + brand left, small theme toggle right.
      Top links are hidden; the bottom nav covers Home/Universes/Library/X. */
-  .sa-topbar{flex-wrap:nowrap;gap:10px;padding:7px 14px}
+  .sa-topbar{flex-wrap:nowrap!important;gap:10px;padding:7px 14px}
   .sa-topbar .sa-brand{font-size:.98rem;gap:8px;min-width:0}
   .sa-topbar .sa-brand img{width:30px;height:30px;flex:none}
-  .sa-topbar nav{flex-wrap:nowrap;gap:0;margin-left:auto}
-  .sa-topbar nav a{display:none}
-  .sa-theme-btn{padding:5px 12px;font-size:.82rem;white-space:nowrap}
+  .sa-topbar nav{flex-wrap:nowrap!important;gap:0;margin-left:auto}
+  .sa-topbar nav a{display:none!important}
+  .sa-topbar .sa-theme-btn{padding:5px 12px;font-size:.82rem;white-space:nowrap}
   .sa-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;
     background:rgba(247,242,231,.96);backdrop-filter:blur(10px);border-top:1px solid var(--sa-line);
     padding:6px 4px calc(6px + env(safe-area-inset-bottom))}

@@ -204,7 +204,7 @@ figure.chart figcaption{margin-top:10px;color:var(--muted);font-size:.88rem}
 [data-theme="dark"] .svg-line-red{stroke:#e06666}[data-theme="dark"] .svg-line-red-text{fill:#e06666}[data-theme="dark"] .svg-line-red-dot{fill:#e06666}
 .kpi small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
 </style>
-<link rel="stylesheet" href="../../assets/structural-alpha-modern.css"><body><header><div class="wrap"><div class="top"><a href="../../index.html">Structural Alpha / Research Archive</a><a href="../../index.html#research">All studies ↗</a><button id="theme-toggle" class="theme-toggle" type="button">Theme</button></div>
+<link rel="stylesheet" href="../../assets/structural-alpha-modern.css?v=20261221b"><body><header><div class="wrap"><div class="top"><a href="../../index.html">Structural Alpha / Research Archive</a><a href="../../index.html#research">All studies ↗</a><button id="theme-toggle" class="theme-toggle" type="button">Theme</button></div>
 <div class="hero"><div class="eyebrow">COPPER · Weekly research · December 21, 2026</div><h1>Copper Miners COPX-COPJ: Signed Volume Turns After the Collapse, but Only 10 of 100 Securities Trade Above Their MA200</h1>
 <p class="deck">The first signs of internal repair after a three-month collapse: signed volume balance has turned positive for 56.44% of the universe, yet only 10 of 100 securities trade above their MA200 and the median drawdown is −47.85%. Data through December 18, 2026.</p></div></div></header>
 <main class="wrap">
@@ -298,4 +298,4 @@ fetch('assets/ranking.json').then(r=>{if(!r.ok)throw Error('Ranking file unavail
 by('copy-ranking').addEventListener('click',async()=>{if(!allRows.length)return;const value=[cols.join('\t'),...allRows.map(r=>r.map(v=>v==null?'':String(v)).join('\t'))].join('\n');try{await navigator.clipboard.writeText(value);by('copy-status').textContent=allRows.length+' securities copied'}catch(e){by('copy-status').textContent='Copy failed; select the table instead'}});
 })();
 </script>
-<script src="../../assets/structural-alpha-modern.js" defer></script></body></html>
+<script src="../../assets/structural-alpha-modern.js?v=20261221b" defer></script></body></html>
