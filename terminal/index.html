@@ -36,6 +36,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.025)}tbody tr:hover{backgr
 tr.clickable{cursor:pointer}.pos{color:var(--green)}.neg{color:var(--red)}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700}
 canvas{width:100%;height:auto;display:block}.checks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.checks label{border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;background:var(--surface);font-size:13px;font-weight:600}.checks input{accent-color:var(--accent);margin-right:6px}.checks label:has(input:checked){border-color:var(--accent);color:var(--accent)}
+.range{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.range button{color:var(--text);font-size:13px;font-weight:600;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer}.range button.active{background:linear-gradient(180deg,var(--accent),#c47f1d);color:#241203;border-color:var(--accent)}
 footer{padding:24px 28px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
 @media(max-width:720px){header,main{padding-left:14px;padding-right:14px}h1{font-size:24px}nav{padding:10px 12px}}
 </style>
@@ -181,23 +182,90 @@ function chartLines(canvas,labels,series){
   series.forEach(sr=>{ctx.fillStyle=sr.color;ctx.fillRect(lx,8,12,12);
     ctx.fillStyle='#f8f1f2';ctx.fillText(sr.name,lx+18,19);lx+=34+ctx.measureText(sr.name).width;});
 }
+
+const UNIVERSE_COLORS=['#f2b04e','#2dd4bf','#fb7185'];
+function chartHistory(canvas,series,threshold){
+  const dpr=window.devicePixelRatio||1,W=canvas.clientWidth||900,H=330;
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  const dates=[...new Set(series.flatMap(sr=>sr.points.map(pt=>pt[0])))].sort();
+  if(!dates.length)return;
+  const t0=Date.parse(dates[0]),t1=Date.parse(dates[dates.length-1]);
+  const padL=46,padR=20,padB=40,padT=32,plotW=W-padL-padR,plotH=H-padT-padB;
+  const X=d=>padL+(t1===t0?plotW/2:plotW*(Date.parse(d)-t0)/(t1-t0));
+  const Y=v=>padT+plotH*(1-v/100);
+  ctx.font='12px system-ui';
+  [0,25,50,75,100].forEach(v=>{
+    ctx.strokeStyle='rgba(255,255,255,.10)';ctx.beginPath();ctx.moveTo(padL,Y(v));ctx.lineTo(W-padR,Y(v));ctx.stroke();
+    ctx.fillStyle='#c9a9ad';ctx.fillText(v+'%',8,Y(v)+4);
+  });
+  if(typeof threshold==='number'){
+    ctx.strokeStyle='rgba(248,241,242,.55)';ctx.setLineDash([5,5]);
+    ctx.beginPath();ctx.moveTo(padL,Y(threshold));ctx.lineTo(W-padR,Y(threshold));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#c9a9ad';ctx.fillText(threshold+'%',W-padR-34,Y(threshold)-6);
+  }
+  series.forEach(sr=>{
+    ctx.strokeStyle=sr.color;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.beginPath();let started=false;
+    sr.points.forEach(([d,v])=>{if(typeof v!=='number'){started=false;return}
+      if(!started){ctx.moveTo(X(d),Y(v));started=true}else ctx.lineTo(X(d),Y(v));});
+    ctx.stroke();
+    const last=[...sr.points].reverse().find(pt=>typeof pt[1]==='number');
+    if(last){ctx.fillStyle=sr.color;ctx.beginPath();ctx.arc(X(last[0]),Y(last[1]),4,0,7);ctx.fill();
+      ctx.font='bold 12px system-ui';ctx.textAlign='right';
+      ctx.fillText(last[1].toFixed(2)+'%',X(last[0])-8,Y(last[1])-8);ctx.textAlign='left';ctx.font='12px system-ui';}
+  });
+  ctx.fillStyle='#c9a9ad';
+  const ticks=Math.min(7,dates.length);
+  for(let i=0;i<ticks;i++){
+    const d=dates[Math.round(i*(dates.length-1)/Math.max(1,ticks-1))];
+    ctx.textAlign=i===0?'left':(i===ticks-1?'right':'center');
+    ctx.fillText(d,X(d),H-14);
+  }
+  ctx.textAlign='left';
+  let lx=padL;
+  series.forEach(sr=>{
+    ctx.strokeStyle=sr.color;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(lx,14);ctx.lineTo(lx+26,14);ctx.stroke();
+    ctx.fillStyle=sr.color;ctx.beginPath();ctx.arc(lx+13,14,4,0,7);ctx.fill();
+    ctx.fillStyle='#f8f1f2';ctx.fillText(sr.name,lx+34,18);lx+=50+ctx.measureText(sr.name).width;
+  });
+}
+function historySeries(history,names,colIdx,weeks){
+  const all=names.flatMap(n=>(history.universes[n]||[]).map(r=>r[0])).sort();
+  const last=all[all.length-1];
+  const cutoff=weeks?new Date(Date.parse(last)-weeks*7*864e5).toISOString().slice(0,10):'0000-00-00';
+  return names.map((n,i)=>({name:n,color:UNIVERSE_COLORS[i%3],
+    points:(history.universes[n]||[]).filter(r=>r[0]>=cutoff).map(r=>[r[0],r[colIdx]])}));
+}
+
 async function renderCompare(panel){
-  const markets=await load('global-markets.json'),t=markets.tables[0],ci=n=>t.columns.indexOf(n);
-  const names=t.rows.map(r=>r[ci('Universe')]);
+  const [markets,history]=await Promise.all([load('global-markets.json'),load('history.json')]);
+  const t=markets.tables[0],ci=n=>t.columns.indexOf(n);
+  const names=Object.keys(history.universes);
   let selected=['COPPER','MSCI ACWI'].filter(n=>names.includes(n));
+  let weeks=156;
   const note=document.createElement('p');note.className='subtle';
-  note.textContent='Overlay breadth and signed volume for up to three universes. Latest weekly reading in this snapshot.';
+  const total=Object.values(history.universes).reduce((a,r)=>a+r.length,0);
+  note.textContent='Overlay weekly breadth and signed volume for up to three universes. '
+    +total.toLocaleString('en-US')+' universe-week observations, data through Dec 18, 2026.';
   panel.appendChild(note);
   const checks=document.createElement('div');checks.className='checks';
   checks.innerHTML=names.map(n=>`<label><input type="checkbox" value="${esc(n)}" ${selected.includes(n)?'checked':''}>${esc(n)}</label>`).join('');
   panel.appendChild(checks);
-  const canvas=document.createElement('canvas');panel.appendChild(canvas);
+  const range=document.createElement('div');range.className='range';
+  range.innerHTML=[[26,'26 weeks'],[52,'52 weeks'],[156,'156 weeks'],[0,'All history']]
+    .map(([w,l])=>`<button data-weeks="${w}" class="${w===weeks?'active':''}">${l}</button>`).join('');
+  panel.appendChild(range);
+  const h1=document.createElement('h3');h1.textContent='Above MA200';panel.appendChild(h1);
+  const canvasA=document.createElement('canvas');panel.appendChild(canvasA);
+  const h2=document.createElement('h3');h2.textContent='Positive signed volume';panel.appendChild(h2);
+  const canvasB=document.createElement('canvas');panel.appendChild(canvasB);
   const holder=document.createElement('div');panel.appendChild(holder);
   function draw(){
+    requestAnimationFrame(()=>{
+      chartHistory(canvasA,historySeries(history,selected,1,weeks),35);
+      chartHistory(canvasB,historySeries(history,selected,2,weeks),55);
+    });
     const rows=t.rows.filter(r=>selected.includes(r[ci('Universe')]));
-    requestAnimationFrame(()=>chartCompareLines(canvas,rows.map(r=>r[ci('Universe')]),
-      rows.map(r=>r[ci('Above MA200')]),rows.map(r=>r[ci('Signed volume +')]),
-      'Above MA200','Positive signed volume',true));
     holder.innerHTML='<h3>Latest reading</h3>';
     const cols=['Universe','Week','Above MA200','Signed volume +','Reading','Avg. return'];
     holder.appendChild(renderTable({columns:cols,rows:rows.map(r=>cols.map(c=>r[ci(c)]))},{}));
@@ -205,6 +273,11 @@ async function renderCompare(panel){
   checks.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{
     if(cb.checked&&selected.length>=3){cb.checked=false;return;}
     selected=[...checks.querySelectorAll('input:checked')].map(x=>x.value);
+    draw();
+  });
+  range.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    weeks=+b.dataset.weeks;
+    range.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
     draw();
   });
   draw();
@@ -273,6 +346,20 @@ async function openSection(sec){
       kpiCards(panel,[[t.rows.length.toLocaleString('en-US'),'Securities'],
         [pct(dist,v=>v>0),'Above MA200'],[pct(signed,v=>v>0),'Positive signed volume'],
         [dd.length?Math.abs(dd[Math.floor(dd.length/2)]).toFixed(2)+'%':'—','Median 52-week drawdown']]);
+      const history=await load('history.json');
+      const rows=history.universes[sec.name]||[];
+      if(rows.length>1){
+        const hh=document.createElement('h3');
+        hh.textContent='Breadth and signed volume history';
+        panel.appendChild(hh);
+        const note=document.createElement('p');note.className='subtle';
+        note.textContent=rows.length+' weekly observations · '+rows[0][0]+' to '+rows[rows.length-1][0];
+        panel.appendChild(note);
+        const canvas=document.createElement('canvas');panel.appendChild(canvas);
+        requestAnimationFrame(()=>chartHistory(canvas,[
+          {name:'Above MA200',color:'#fb7185',points:rows.map(r=>[r[0],r[1]])},
+          {name:'Positive signed volume',color:'#2dd4bf',points:rows.map(r=>[r[0],r[2]])}],null));
+      }
     }
     if(sec.slug==='alerts'){
       const cross=data.tables.find(t=>t.title==='MA200 crossings this week');

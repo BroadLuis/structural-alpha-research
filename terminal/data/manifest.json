@@ -11,7 +11,7 @@
    "bytes": 2005
   },
   {
-   "name": "Macro · COT positioning",
+   "name": "Macro \u00b7 COT positioning",
    "slug": "macro-cot-positioning",
    "kind": "section",
    "file": "macro-cot-positioning.json",
@@ -195,5 +195,11 @@
    "bytes": 7211
   }
  ],
- "search_rows": 5069
+ "search_rows": 5069,
+ "history": {
+  "file": "history.json",
+  "universes": 19,
+  "observations": 3637,
+  "bytes": 95871
+ }
 }
