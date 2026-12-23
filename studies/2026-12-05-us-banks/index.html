@@ -38,7 +38,7 @@ figure{margin:24px 0 30px;padding:13px;border:1px solid var(--line);background:v
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7337e081de4249b9bc3b0afc3b1d2e88"}'></script>
 <!-- End Cloudflare Web Analytics -->
-<link rel="stylesheet" href="../../assets/structural-alpha-modern.css?v=20261223c"></head><body>
+<link rel="stylesheet" href="../../assets/structural-alpha-modern.css?v=20261223e"></head><body>
 <header><a href="../../index.html">Structural Alpha Research</a><a href="../../us-banks/">US Banks research hub</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark themes">Toggle theme</button></header>
 <main><div class="eyebrow">Special research · US BANKS · December 5, 2026</div>
 <h1>US Banks: The End of a 17-Year Bull Market?</h1>
@@ -199,4 +199,4 @@ e('mobile-direction').addEventListener('click',()=>{sortDir*=-1;render();});
 e('copy-ranking').addEventListener('click',async()=>{if(!rows.length)return;const value=[headers.join('\t'),...rows.map(r=>r.map(v=>v==null?'':String(v)).join('\t'))].join('\n');try{await navigator.clipboard.writeText(value);e('copy-status').textContent='All 74 companies copied';}catch(err){e('copy-status').textContent='Clipboard unavailable in this browser';}});
 fetch('assets/ranking.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{if(data.schema_version!==1||data.universe!=='US BANKS'||data.as_of_date!=='2026-12-04'||!Array.isArray(data.rows)||data.rows.length!==74||!Array.isArray(data.columns)||data.columns.join('|')!==expected.join('|')||data.rows.some(r=>r.length!==9))throw Error('Unexpected ranking schema');rows=data.rows;e('copy-ranking').disabled=false;render();}).catch(error=>{e('rank-count').textContent='Ranking unavailable: '+error.message;});
 })();
-</script><script src="../../assets/structural-alpha-modern.js?v=20261223c" defer></script></body></html>
+</script><script src="../../assets/structural-alpha-modern.js?v=20261223e" defer></script></body></html>
