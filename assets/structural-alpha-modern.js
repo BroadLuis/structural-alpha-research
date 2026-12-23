@@ -26,6 +26,7 @@
     '<a class="sa-hide-mobile" href="' + home + '#market-perspectives">Perspectives</a>' +
     '<a href="' + home + '#research">Research library</a>' +
     '<a class="sa-hide-mobile" href="' + up + 'methodology.html">Methodology</a>' +
+    '<a href="' + up + 'downloads/terminal/" style="background:linear-gradient(180deg,#c9a45c,#a58147);color:#fff!important;font-weight:800;border-radius:999px;padding:5px 14px;text-decoration:none">Download terminal</a>' +
     '<a href="https://x.com/BroadLuis" target="_blank" rel="noopener noreferrer">@BroadLuis</a>' +
     '<button type="button" class="sa-theme-btn" id="sa-theme-btn" aria-label="Toggle color theme">Theme</button>' +
     "</nav>";
@@ -38,6 +39,7 @@
     '<a href="' + home + '">Home</a>' +
     '<a href="' + home + '#market-hubs">Universes</a>' +
     '<a href="' + home + '#research">Library</a>' +
+    '<a href="' + up + 'downloads/terminal/">Terminal</a>' +
     '<a href="https://x.com/BroadLuis" target="_blank" rel="noopener noreferrer">X</a>';
   document.body.appendChild(bottom);
 
