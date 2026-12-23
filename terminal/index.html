@@ -1,8 +1,234 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Structural Alpha Research · Public terminal · 2026-12-23</title>
-<style>body{font-family:system-ui,sans-serif;background:#1c0f14;color:#f5ecec;display:grid;place-items:center;min-height:100vh;margin:0}h1{color:#f2b04e;font-size:22px}p{color:#c9a9ad}</style></head>
-<body><div><h1>Structural Alpha Research</h1><p>Loading public terminal…</p></div>
+<!DOCTYPE html>
+<html lang="en" data-theme="crimson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural Alpha Research · Public terminal</title>
+<meta name="description" content="Interactive weekly snapshot of the Structural Alpha Research terminal: 19 universes, breadth, signed volume, alerts and complete rankings. Read-only, no recommendations.">
+<link rel="icon" href="../assets/images/structural-alpha-research-avatar.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#1c0f14;--surface:#2a1620;--panel:#24121b;--line:#4a2b33;--muted:#c9a9ad;--text:#f8f1f2;--accent:#f2b04e;--teal:#2dd4bf;--red:#fb7185;--green:#4ade80}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(45,212,191,.10),transparent),radial-gradient(900px 600px at 95% 110%,rgba(242,176,78,.10),transparent),var(--bg);color:var(--text)}
+a{color:var(--accent)}header{padding:26px 28px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:30px;background:linear-gradient(90deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}.subtle{color:var(--muted);font-size:13px}
+.searchbox{display:flex;gap:8px}input[type=search]{padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);min-width:min(340px,72vw);font-size:15px}
+input[type=search]:focus{outline:2px solid var(--accent)}
+nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px 24px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15)),var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+nav .group{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 4px 0 12px}nav .group:first-child{margin-left:0}
+nav button{color:var(--text);font-size:13px;font-weight:600;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(180deg,var(--surface),rgba(0,0,0,.25));cursor:pointer;transition:all .15s}
+nav button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+nav button.active{background:linear-gradient(180deg,var(--accent),#c47f1d);color:#241203;border-color:var(--accent)}
+main{padding:22px 28px 60px;max-width:1500px;margin:0 auto}
+.panel{background:linear-gradient(180deg,var(--panel),rgba(0,0,0,.18));border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 24px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.panel h2{margin:0 0 4px;font-size:24px}.panel h3{color:var(--accent);margin:22px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:26px}.kpi span{color:var(--muted);font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:74vh}
+table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}
+th{position:sticky;top:0;background:#26324a;color:#fff;text-align:right;padding:10px;cursor:pointer;user-select:none;z-index:2}
+th:first-child,th:nth-child(2),th:nth-child(3){text-align:left}
+td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right}
+td:first-child,td:nth-child(2),td:nth-child(3){text-align:left}
+tbody tr:nth-child(even){background:rgba(255,255,255,.025)}tbody tr:hover{background:rgba(242,176,78,.08)}
+tr.clickable{cursor:pointer}.pos{color:var(--green)}.neg{color:var(--red)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700}
+canvas{width:100%;height:auto;display:block}
+footer{padding:24px 28px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
+@media(max-width:720px){header,main{padding-left:14px;padding-right:14px}h1{font-size:24px}nav{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Structural Alpha Research</h1>
+    <p class="muted" style="margin:4px 0">Public terminal · Interactive weekly snapshot · Data through Dec 18, 2026 · Published Dec 23, 2026 · Read-only, no recommendations</p>
+  </div>
+  <form class="searchbox" id="globalsearchform">
+    <input type="search" id="globalsearch" placeholder="Search ticker or company" aria-label="Search ticker or company" autocomplete="off">
+  </form>
+</header>
+<nav id="nav" aria-label="Terminal sections"></nav>
+<main id="app"><p class="muted">Loading terminal…</p></main>
+<footer>Structural Alpha Research · <a href="../">structuralalpharesearch.net</a> · Weekly snapshot, read-only. Nothing here is investment advice.</footer>
 <script>
-(async()=>{try{let html='';for(let i=1;i<=9;i++){const r=await fetch('part-'+String(i).padStart(2,'0')+'.txt?v=20261223en');if(!r.ok)throw new Error(r.status);html+=await r.text()}
-document.open();document.write(html);document.close()}catch(e){document.body.innerHTML='<div><h1>Structural Alpha Research</h1><p>The terminal could not be loaded. Please reload the page.</p></div>'}})();
-</script></body></html>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cache={};
+let manifest=null,current=null;
+async function load(file){
+  if(!cache[file])cache[file]=await (await fetch('data/'+file)).json();
+  return cache[file];
+}
+function fmt(v,col){
+  if(v===null||v===undefined)return '—';
+  if(typeof v==='number'){
+    const pct=/MA200|volume|return|Advanced|DD|1W|4W|3M|RS|breadth|signed/i.test(col||'');
+    return v.toLocaleString('en-US',{maximumFractionDigits:2})+(pct?'%':'');
+  }
+  return esc(v);
+}
+function tableHtml(table,opts={}){
+  const id=opts.id||('t'+Math.random().toString(36).slice(2,8));
+  return `<div class="toolbar"><input type="search" placeholder="Filter this table" aria-label="Filter this table" data-filter="${id}">
+    <span class="subtle" data-count="${id}"></span></div>
+    <div class="tablewrap"><table id="${id}"><thead><tr>${table.columns.map((c,i)=>`<th data-col="${i}" title="Sort">${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody></tbody></table></div>`;
+}
+function renderTable(table,opts={}){
+  const wrap=document.createElement('div');
+  wrap.innerHTML=tableHtml(table,opts);
+  const tbl=wrap.querySelector('table'),tbody=tbl.querySelector('tbody');
+  const count=wrap.querySelector('[data-count]'),filter=wrap.querySelector('[data-filter]');
+  let rows=table.rows.slice(),sortCol=-1,sortDir=1;
+  function draw(){
+    const q=(filter.value||'').toLowerCase();
+    const view=rows.filter(r=>!q||r.some(v=>String(v??'').toLowerCase().includes(q)));
+    tbody.innerHTML=view.map(r=>`<tr${opts.clickable?' class="clickable"':''} data-ticker="${esc(r[opts.tickerCol??1]??'')}" data-universe="${esc(opts.universe||'')}">
+      ${r.map((v,i)=>`<td class="${typeof v==='number'?(v>0?'pos':v<0?'neg':''):''}">${fmt(v,table.columns[i])}</td>`).join('')}</tr>`).join('')
+      ||`<tr><td colspan="${table.columns.length}">No rows match.</td></tr>`;
+    count.textContent=view.length+' of '+table.rows.length+' rows';
+    if(opts.clickable)tbody.querySelectorAll('tr.clickable').forEach(tr=>tr.onclick=()=>{
+      const t=tr.dataset.ticker;if(t)openCompany(t);
+    });
+  }
+  filter.addEventListener('input',draw);
+  tbl.querySelectorAll('th').forEach(th=>th.onclick=()=>{
+    const c=+th.dataset.col;
+    if(sortCol===c)sortDir*=-1;else{sortCol=c;sortDir=1}
+    rows.sort((a,b)=>{
+      const x=a[c],y=b[c];
+      if(x===null||x===undefined)return 1;
+      if(y===null||y===undefined)return -1;
+      return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y)))*sortDir;
+    });
+    tbl.querySelectorAll('th').forEach(h=>h.textContent=table.columns[+h.dataset.col]);
+    th.textContent=table.columns[c]+(sortDir>0?' ↑':' ↓');
+    draw();
+  });
+  draw();
+  return wrap;
+}
+function chartBars(canvas,labels,a,b,nameA,nameB){
+  const dpr=window.devicePixelRatio||1,W=canvas.clientWidth||900,H=340;
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  const max=100,padL=44,padB=64,padT=26,plotW=W-padL-16,plotH=H-padT-padB;
+  ctx.font='12px system-ui';ctx.fillStyle='#c9a9ad';
+  [0,25,50,75,100].forEach(v=>{
+    const y=padT+plotH*(1-v/max);
+    ctx.strokeStyle='rgba(255,255,255,.10)';ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-16,y);ctx.stroke();
+    ctx.fillText(v+'%',8,y+4);
+  });
+  const slot=plotW/labels.length,bw=Math.min(16,slot/3);
+  labels.forEach((lab,i)=>{
+    const x=padL+slot*i+slot/2;
+    [[a[i],'#fb7185',-bw-2],[b[i],'#2dd4bf',2]].forEach(([v,col,off])=>{
+      if(typeof v!=='number')return;
+      const h=plotH*v/max;
+      ctx.fillStyle=col;ctx.fillRect(x+off,padT+plotH-h,bw,h);
+    });
+    ctx.save();ctx.translate(x,H-padB+10);ctx.rotate(-Math.PI/4);
+    ctx.fillStyle='#c9a9ad';ctx.textAlign='right';ctx.fillText(lab,0,0);ctx.restore();
+  });
+  ctx.fillStyle='#fb7185';ctx.fillRect(padL,6,12,12);
+  ctx.fillStyle='#f8f1f2';ctx.fillText(nameA,padL+18,17);
+  const w1=ctx.measureText(nameA).width;
+  ctx.fillStyle='#2dd4bf';ctx.fillRect(padL+34+w1,6,12,12);
+  ctx.fillStyle='#f8f1f2';ctx.fillText(nameB,padL+52+w1,17);
+}
+async function openSection(sec){
+  current=sec.slug;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.slug===sec.slug));
+  const app=$('#app');app.innerHTML='<p class="muted">Loading '+esc(sec.name)+'…</p>';
+  const data=await load(sec.file);
+  app.innerHTML='';
+  const panel=document.createElement('section');panel.className='panel';
+  panel.innerHTML=`<h2>${esc(data.name)}</h2><p class="subtle">${sec.kind==='universe'
+    ? sec.rows.toLocaleString('en-US')+' securities · click a column to sort, type to filter, click a row for the company view'
+    : 'Weekly snapshot · data through Dec 18, 2026'}</p>`;
+  if(sec.slug==='global-markets'){
+    const t=data.tables[0],ci=n=>t.columns.indexOf(n);
+    const kpis=document.createElement('div');kpis.className='kpis';
+    const repair=t.rows.filter(r=>r[ci('Reading')]==='Early repair').length;
+    const det=t.rows.filter(r=>r[ci('Reading')]==='Deterioration').length;
+    kpis.innerHTML=`<div class="kpi"><b>${t.rows.length}</b><span>Universes tracked</span></div>
+      <div class="kpi"><b>${repair}</b><span>In early repair</span></div>
+      <div class="kpi"><b>${det}</b><span>In deterioration</span></div>
+      <div class="kpi"><b>Dec 18, 2026</b><span>Data through</span></div>`;
+    panel.appendChild(kpis);
+    const canvas=document.createElement('canvas');panel.appendChild(canvas);
+    requestAnimationFrame(()=>chartBars(canvas,t.rows.map(r=>r[ci('Universe')]),
+      t.rows.map(r=>r[ci('Above MA200')]),t.rows.map(r=>r[ci('Signed volume +')]),
+      'Above MA200','Positive signed volume'));
+  }
+  data.tables.forEach(t=>{
+    if(t.title){const h=document.createElement('h3');h.textContent=t.title;panel.appendChild(h)}
+    panel.appendChild(renderTable(t,{clickable:sec.kind==='universe',universe:sec.name}));
+  });
+  app.appendChild(panel);
+  window.scrollTo({top:0});
+}
+async function openCompany(ticker){
+  const app=$('#app');
+  app.innerHTML='<p class="muted">Loading '+esc(ticker)+'…</p>';
+  const search=await load('search.json');
+  const hits=search.rows.filter(r=>String(r[0]).toUpperCase()===String(ticker).toUpperCase());
+  const universes=[...new Set(hits.map(r=>r[2]))];
+  const panel=document.createElement('section');panel.className='panel';
+  panel.innerHTML=`<h2>${esc(ticker)}${hits[0]?' · '+esc(hits[0][1]):''}</h2>
+    <p class="subtle">Weekly snapshot · data through Dec 18, 2026 · appears in ${universes.length} universe(s)</p>`;
+  for(const u of universes){
+    const sec=manifest.sections.find(s=>s.name===u);
+    if(!sec)continue;
+    const data=await load(sec.file),t=data.tables[0];
+    const rows=t.rows.filter(r=>String(r[1]).toUpperCase()===String(ticker).toUpperCase());
+    const h=document.createElement('h3');h.textContent=u;panel.appendChild(h);
+    panel.appendChild(renderTable({columns:t.columns,rows},{}));
+  }
+  if(!universes.length)panel.innerHTML+='<p>No rows for this ticker in the snapshot.</p>';
+  app.innerHTML='';app.appendChild(panel);window.scrollTo({top:0});
+}
+async function globalSearch(q){
+  const app=$('#app');
+  q=q.trim();if(q.length<2)return;
+  app.innerHTML='<p class="muted">Searching…</p>';
+  const search=await load('search.json');
+  const needle=q.toLowerCase();
+  const rows=search.rows.filter(r=>String(r[0]).toLowerCase().includes(needle)||String(r[1]).toLowerCase().includes(needle)).slice(0,300);
+  const panel=document.createElement('section');panel.className='panel';
+  panel.innerHTML=`<h2>Search: ${esc(q)}</h2><p class="subtle">${rows.length} result(s) across all universes · click a row for the company view</p>`;
+  panel.appendChild(renderTable({columns:search.columns,rows},{clickable:true,tickerCol:0}));
+  app.innerHTML='';app.appendChild(panel);window.scrollTo({top:0});
+}
+async function init(){
+  manifest=await load('manifest.json');
+  const nav=$('#nav');
+  const sections=manifest.sections.filter(s=>s.kind==='section');
+  const universes=manifest.sections.filter(s=>s.kind==='universe');
+  nav.innerHTML='<span class="group">Sections</span>'+sections.map(s=>`<button data-slug="${s.slug}">${esc(s.name.replace(' · COT positioning',''))}</button>`).join('')
+    +'<span class="group">Universes</span>'+universes.map(s=>`<button data-slug="${s.slug}">${esc(s.name)}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const sec=manifest.sections.find(s=>s.slug===b.dataset.slug);
+    if(sec)openSection(sec);
+  });
+  $('#globalsearchform').addEventListener('submit',e=>{e.preventDefault();globalSearch($('#globalsearch').value)});
+  let timer;
+  $('#globalsearch').addEventListener('input',e=>{
+    clearTimeout(timer);
+    if(e.target.value.trim().length>=2)timer=setTimeout(()=>globalSearch(e.target.value),350);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&!/input|select|textarea/i.test(document.activeElement.tagName)){
+      e.preventDefault();$('#globalsearch').focus();
+    }
+  });
+  await openSection(manifest.sections[0]);
+}
+init().catch(e=>{$('#app').innerHTML='<p>Could not load the terminal data. '+esc(e.message)+'</p>'});
+</script>
+</body>
+</html>
