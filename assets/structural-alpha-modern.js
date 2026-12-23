@@ -23,6 +23,7 @@
     "Structural Alpha</a>" +
     '<nav aria-label="Primary">' +
     '<a href="' + home + '#market-hubs">Universes</a>' +
+    '<a class="sa-nav-terminal" href="' + up + 'terminal/">Public terminal</a>' +
     '<a class="sa-hide-mobile" href="' + home + '#market-perspectives">Perspectives</a>' +
     '<a href="' + home + '#research">Research library</a>' +
     '<a class="sa-hide-mobile" href="' + up + 'methodology.html">Methodology</a>' +
@@ -38,6 +39,7 @@
     '<a href="' + home + '">Home</a>' +
     '<a href="' + home + '#market-hubs">Universes</a>' +
     '<a href="' + home + '#research">Library</a>' +
+    '<a class="sa-nav-terminal" href="' + up + 'terminal/">Terminal</a>' +
     '<a href="https://x.com/BroadLuis" target="_blank" rel="noopener noreferrer">X</a>';
   document.body.appendChild(bottom);
 

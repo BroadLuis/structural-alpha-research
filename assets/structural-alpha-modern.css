@@ -144,3 +144,15 @@ header .top{display:none!important}
 [data-theme="dark"] .sa-state-deterioration{color:#e8a08f;border-color:#e8a08f}
 [data-theme="dark"] .sa-state-neutral{color:#c6b8a2;border-color:#8a8172}
 .sa-panel-foot a{color:inherit;font-weight:650}
+
+/* Public terminal prominence */
+.sa-topbar nav a.sa-nav-terminal,.sa-bottomnav a.sa-nav-terminal{background:linear-gradient(180deg,#c9a45c,#a58147);color:#fff!important;padding:7px 15px;border-radius:999px;font-weight:800;box-shadow:0 4px 14px rgba(165,129,71,.35)}
+.sa-topbar nav a.sa-nav-terminal:hover,.sa-bottomnav a.sa-nav-terminal:hover{color:#fff!important;text-decoration:none;filter:brightness(1.07)}
+.sa-terminal-card{margin:26px auto;max-width:1120px;border:1px solid #a58147;border-radius:20px;padding:30px 34px;background:linear-gradient(135deg,rgba(165,129,71,.16),rgba(165,129,71,.04) 55%,transparent);box-shadow:0 14px 36px rgba(60,48,25,.14)}
+.sa-terminal-card .eyebrow{color:#a58147;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:800;margin:0 0 8px}
+.sa-terminal-card h2{margin:0 0 10px;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.12}
+.sa-terminal-card p{margin:0 0 18px;font-size:1.05rem;line-height:1.6;max-width:860px}
+.sa-terminal-btn{display:inline-block;background:linear-gradient(180deg,#c9a45c,#a58147);color:#fff!important;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px;box-shadow:0 8px 22px rgba(165,129,71,.4)}
+.sa-terminal-btn:hover{filter:brightness(1.07);text-decoration:none}
+[data-theme="dark"] .sa-terminal-card{background:linear-gradient(135deg,rgba(201,164,92,.2),rgba(201,164,92,.05) 55%,transparent);border-color:#c9a45c}
+@media(max-width:720px){.sa-terminal-card{padding:22px 20px;margin:18px 14px}}
