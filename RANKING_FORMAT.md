@@ -258,3 +258,27 @@ Cuando un artículo tenga una fecha y hora futuras de publicación:
 9. **Regresión tras modificaciones:** comprobar que la corrección de un artículo no desconfigura otros artículos editoriales, ni los de publicación programada. Registrar cada intervención y evitar CSS global nuevo sin pruebas de contraste y de funcionamiento en las páginas afectadas.
 
 **Casos de control (22/10/2026):** `studies/2026-10-12-silver-bull-market/index.html` y `perspectives/2026-10-19-gold-silver-miners-leadership/index.html` presentaron contenedor exterior blanco y contenido interior oscuro. El artículo `perspectives/2026-10-22-mining-divergence/index.html` se añadió al catálogo, pero hubo que registrarlo también en la lista editorial visible de la portada. Estos antecedentes son pruebas de regresión obligatorias; los cambios de código no sustituyen la comprobación visual de GitHub Pages.
+
+## 16. Reglas fijas de lectura del universo (25/12/2026)
+
+La clasificación de cada universo en un estado de lectura se rige por **reglas fijas y públicas**, no discrecionales. Se aplican igual en todos los estudios, en el panel de amplitud de la portada y en cualquier resumen que cite el estado de un universo. No se ajustan caso por caso ni se reinterpretan según la narrativa del artículo.
+
+Las dos magnitudes de entrada son:
+
+- **Amplitud (breadth):** porcentaje de valores del universo con dato válido que cotizan sobre su media móvil simple de 200 sesiones (MA200).
+- **Volumen firmado positivo (positive signed volume):** porcentaje de valores del universo con dato válido cuyo saldo de volumen firmado a 20 sesiones es positivo.
+
+Los cuatro estados posibles, con su denominación pública en inglés, son:
+
+1. **Confirmed uptrend** (tendencia confirmada): amplitud igual o superior al 50 % **y** volumen firmado positivo igual o superior al 55 %.
+2. **Early repair** (reparación temprana): amplitud inferior al 35 % **y** volumen firmado positivo igual o superior al 55 %.
+3. **Deterioration** (deterioro): volumen firmado positivo inferior al 45 %, **o** amplitud igual o superior al 50 % con volumen firmado positivo inferior al 50 %.
+4. **No clear signal** (sin señal clara): cualquier otra combinación.
+
+Normas de uso en los estudios:
+
+- Todo estudio de universo debe clasificar el universo con estas reglas, citar las dos magnitudes con sus denominadores válidos y usar la denominación pública del estado resultante, sin inventar estados intermedios ni suavizar la clasificación en el titular.
+- La sección de confirmación y refutación debe formularse en términos de estas reglas: qué niveles de amplitud y de volumen firmado positivo harían cambiar el estado, y a qué estado pasaría el universo en cada caso.
+- Si una magnitud queda cerca de un umbral, debe decirse expresamente (por ejemplo, un volumen firmado positivo del 55,10 % sostiene el estado por un margen mínimo), porque una variación pequeña cambiaría la clasificación.
+- Estas reglas son las ya publicadas en los estudios y en la página de metodología. Incorporarlas a este manual no autoriza a publicar fórmulas propietarias, ponderaciones, parámetros internos ni reglas de trading, que siguen protegidos conforme a la sección de transparencia metodológica.
+- Un cambio futuro de umbrales exigiría actualizar a la vez este manual, la página de metodología y el cálculo del panel de amplitud, y anunciarse como cambio de reglas, nunca aplicarse en silencio a un estudio concreto.
