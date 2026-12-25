@@ -7,7 +7,7 @@
     "no_clear_signal": "all other combinations",
     "note": "Rules are published for readers at methodology.html#reading-states."
   },
-  "data_through": "Dec 18, 2026",
+  "data_through": "Dec 25, 2026",
   "universes": [
     {
       "name": "Gold miners GDX–GDXJ",
@@ -15,55 +15,55 @@
       "source": "studies/2026-12-19-gdx-gdxj/index.html",
       "source_label": "Latest study →",
       "above_ma200_pct": 22.22,
-      "positive_signed_volume_pct": 66.21
+      "positive_signed_volume_pct": 64.14
     },
     {
       "name": "Silver miners SIL–SILJ",
       "hub": "sil-silj/",
       "source": "studies/2026-12-19-sil-silj/index.html",
       "source_label": "Latest study →",
-      "above_ma200_pct": 12.5,
-      "positive_signed_volume_pct": 57.73
+      "above_ma200_pct": 10.31,
+      "positive_signed_volume_pct": 55.1
     },
     {
       "name": "Copper COPX–COPJ",
       "hub": "copper/",
       "source": "studies/2026-12-21-copper/index.html",
       "source_label": "Latest study →",
-      "above_ma200_pct": 10.0,
-      "positive_signed_volume_pct": 56.44
+      "above_ma200_pct": 10.1,
+      "positive_signed_volume_pct": 57.0
     },
     {
       "name": "Lithium",
       "hub": "perspectives/2026-12-19-global-market-scanner/index.html",
       "source": "perspectives/2026-12-19-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 0.0,
-      "positive_signed_volume_pct": 55.56
+      "above_ma200_pct": 3.7,
+      "positive_signed_volume_pct": 66.67
     },
     {
       "name": "Uranium",
       "hub": "uranium/",
       "source": "studies/2026-12-19-uranium/index.html",
       "source_label": "Latest study →",
-      "above_ma200_pct": 16.0,
-      "positive_signed_volume_pct": 67.11
+      "above_ma200_pct": 15.07,
+      "positive_signed_volume_pct": 67.57
     },
     {
       "name": "Energy",
       "hub": "energy/",
       "source": "studies/2026-12-19-energy/index.html",
       "source_label": "Latest study →",
-      "above_ma200_pct": 23.83,
-      "positive_signed_volume_pct": 69.07
+      "above_ma200_pct": 33.16,
+      "positive_signed_volume_pct": 79.9
     },
     {
       "name": "Junior miners",
       "hub": "junior/",
       "source": "studies/2026-12-19-junior/index.html",
       "source_label": "Latest study →",
-      "above_ma200_pct": 10.55,
-      "positive_signed_volume_pct": 49.69
+      "above_ma200_pct": 12.26,
+      "positive_signed_volume_pct": 47.07
     },
     {
       "name": "US Banks",
@@ -71,39 +71,39 @@
       "source": "perspectives/2026-12-19-global-market-scanner/index.html",
       "source_label": "Global scanner →",
       "above_ma200_pct": 1.35,
-      "positive_signed_volume_pct": 1.35
+      "positive_signed_volume_pct": 5.41
     },
     {
       "name": "MSCI ACWI global",
       "hub": "msci-acwi/",
       "source": "perspectives/2026-12-19-msci-acwi/index.html",
       "source_label": "Latest study →",
-      "above_ma200_pct": 46.52,
-      "positive_signed_volume_pct": 60.98
+      "above_ma200_pct": 50.14,
+      "positive_signed_volume_pct": 63.77
     },
     {
       "name": "S&P 500",
       "hub": "sp500/",
       "source": "perspectives/2026-12-19-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 49.7,
-      "positive_signed_volume_pct": 57.97
+      "above_ma200_pct": 57.11,
+      "positive_signed_volume_pct": 58.96
     },
     {
       "name": "Nasdaq 100",
       "hub": "nasdaq100/",
       "source": "perspectives/2026-12-19-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 49.49,
-      "positive_signed_volume_pct": 61.76
+      "above_ma200_pct": 53.54,
+      "positive_signed_volume_pct": 67.65
     },
     {
       "name": "STOXX Europe 600",
       "hub": "stoxx600/",
       "source": "perspectives/2026-12-19-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 59.08,
-      "positive_signed_volume_pct": 65.51
+      "above_ma200_pct": 64.85,
+      "positive_signed_volume_pct": 73.76
     }
   ]
 }
