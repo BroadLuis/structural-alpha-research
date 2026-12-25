@@ -156,3 +156,37 @@ header .top{display:none!important}
 .sa-terminal-btn:hover{filter:brightness(1.07);text-decoration:none}
 [data-theme="dark"] .sa-terminal-card{background:linear-gradient(135deg,rgba(201,164,92,.2),rgba(201,164,92,.05) 55%,transparent);border-color:#c9a45c}
 @media(max-width:720px){.sa-terminal-card{padding:22px 20px;margin:18px 14px}}
+
+/* ---- Light-theme contrast (2026-12-25): WCAG AA for normal text ----
+   Luis reported the light theme hard to read. Scoped to non-dark only,
+   so the dark theme is untouched. Gold stays for borders/bars; gold
+   used as text darkens, and white-on-gold buttons get a deeper gold. */
+html:not([data-theme="dark"]){
+  --sa-muted:#57534a; --sa-gold-dark:#6d4f22; --sa-graphite:#2f343a;
+  --muted:#46586a; --ink:#1c2a38;
+}
+html:not([data-theme="dark"]) body{color:#1c2a38}
+html:not([data-theme="dark"]) main p,html:not([data-theme="dark"]) main li,
+html:not([data-theme="dark"]) .lead p,html:not([data-theme="dark"]) .note,
+html:not([data-theme="dark"]) .empty,html:not([data-theme="dark"]) .disclaimer,
+html:not([data-theme="dark"]) .topic small,html:not([data-theme="dark"]) .perspective-row p,
+html:not([data-theme="dark"]) .kpi span,html:not([data-theme="dark"]) .kpi small,
+html:not([data-theme="dark"]) .stat small,html:not([data-theme="dark"]) .meta,
+html:not([data-theme="dark"]) .muted{color:#46586a}
+html:not([data-theme="dark"]) main a,html:not([data-theme="dark"]) .perspective-row h3 a{color:#1d5a80}
+html:not([data-theme="dark"]) main a:hover{color:#14425f}
+html:not([data-theme="dark"]) .perspective-date,html:not([data-theme="dark"]) .sa-terminal-card .eyebrow,
+html:not([data-theme="dark"]) .sa-watermark{color:#6d4f22;opacity:1}
+html:not([data-theme="dark"]) table thead th,html:not([data-theme="dark"]) #ranking thead th{
+  background:#2f343a!important;color:#fff!important}
+html:not([data-theme="dark"]) .sa-panel .sa-panel-note,html:not([data-theme="dark"]) .sa-panel-foot,
+html:not([data-theme="dark"]) .sa-metric .sa-metric-head,html:not([data-theme="dark"]) .sa-spark figcaption{color:#57534a}
+html:not([data-theme="dark"]) .sa-uni h3,html:not([data-theme="dark"]) .sa-metric .sa-metric-head strong{color:#2b2620}
+html:not([data-theme="dark"]) .sa-state-repair{color:#6d4f22;border-color:#8a6a34}
+html:not([data-theme="dark"]) .sa-state-neutral{color:#2f343a;border-color:#6f6a5f}
+html:not([data-theme="dark"]) .sa-topbar nav a.sa-nav-terminal,
+html:not([data-theme="dark"]) .sa-bottomnav a.sa-nav-terminal,
+html:not([data-theme="dark"]) .sa-terminal-btn{
+  background:linear-gradient(180deg,#8a6a34,#75551f)}
+html:not([data-theme="dark"]) footer{color:#3d4f61}
+html:not([data-theme="dark"]) input::placeholder,html:not([data-theme="dark"]) textarea::placeholder{color:#5a6b7a}
