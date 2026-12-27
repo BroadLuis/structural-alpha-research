@@ -20,13 +20,13 @@
   bar.innerHTML =
     '<a class="sa-brand" href="' + home + '">' +
     '<img src="' + up + 'assets/images/structural-alpha-research-avatar.svg" alt="" width="34" height="34">' +
-    "Structural Alpha</a>" +
+    '<span class="sa-brand-name">Structural Alpha</span></a>' +
     '<nav aria-label="Primary">' +
     '<a href="' + home + '#market-hubs">Universes</a>' +
     '<a class="sa-hide-mobile" href="' + home + '#market-perspectives">Perspectives</a>' +
     '<a href="' + home + '#research">Research library</a>' +
     '<a class="sa-hide-mobile" href="' + up + 'methodology.html">Methodology</a>' +
-    '<a href="https://github.com/BroadLuis/structural-alpha-research/releases/download/terminal-2026-12-25/structural-alpha-terminal-2026-12-25.html" style="background:linear-gradient(180deg,#c9a45c,#a58147);color:#fff!important;font-weight:800;border-radius:999px;padding:5px 14px;text-decoration:none">Download terminal</a>' +
+    '<a class="sa-nav-terminal" href="https://github.com/BroadLuis/structural-alpha-research/releases/download/terminal-2026-12-25/structural-alpha-terminal-2026-12-25.html" aria-label="Download terminal">Download<span class="sa-terminal-word"> terminal</span></a>' +
     '<a href="https://x.com/BroadLuis" target="_blank" rel="noopener noreferrer">@BroadLuis</a>' +
     '<button type="button" class="sa-theme-btn" id="sa-theme-btn" aria-label="Toggle color theme">Theme</button>' +
     "</nav>";
@@ -39,7 +39,7 @@
     '<a href="' + home + '">Home</a>' +
     '<a href="' + home + '#market-hubs">Universes</a>' +
     '<a href="' + home + '#research">Library</a>' +
-    '<a href="https://github.com/BroadLuis/structural-alpha-research/releases/download/terminal-2026-12-25/structural-alpha-terminal-2026-12-25.html">Terminal</a>' +
+    '<a class="sa-nav-terminal" href="https://github.com/BroadLuis/structural-alpha-research/releases/download/terminal-2026-12-25/structural-alpha-terminal-2026-12-25.html" aria-label="Download terminal">Download</a>' +
     '<a href="https://x.com/BroadLuis" target="_blank" rel="noopener noreferrer">X</a>';
   document.body.appendChild(bottom);
 

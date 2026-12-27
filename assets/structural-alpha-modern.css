@@ -190,3 +190,23 @@ html:not([data-theme="dark"]) .sa-terminal-btn{
   background:linear-gradient(180deg,#8a6a34,#75551f)}
 html:not([data-theme="dark"]) footer{color:#3d4f61}
 html:not([data-theme="dark"]) input::placeholder,html:not([data-theme="dark"]) textarea::placeholder{color:#5a6b7a}
+
+/* ---- Terminal download visible on mobile (2026-12-27) ----
+   The compact top bar hides its text links at phone width, which also hid
+   the gold Download terminal pill; the bottom nav carried it only as a
+   plain "Terminal" text link. Show a short "Download" pill in the top bar
+   and a gold, touch-sized Download button in the bottom nav. */
+@media(max-width:720px){
+  .sa-topbar{gap:8px;padding:7px 10px}
+  .sa-topbar .sa-brand{font-size:.92rem}
+  .sa-topbar nav{gap:6px}
+  .sa-topbar nav a.sa-nav-terminal{display:inline-flex!important;align-items:center;
+    min-height:36px;padding:6px 11px;font-size:.82rem;white-space:nowrap}
+  .sa-terminal-word{display:none}
+  .sa-topbar .sa-theme-btn{padding:5px 9px}
+  .sa-bottomnav a{display:flex;align-items:center;justify-content:center;min-height:44px}
+  .sa-bottomnav a.sa-nav-terminal{margin:0 2px;padding:6px 4px;font-size:.8rem}
+}
+@media(max-width:380px){
+  .sa-brand-name{display:none}
+}
