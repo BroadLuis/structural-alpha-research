@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Manual público de usuario — Structural Alpha Terminal</title>
+<style>
+:root{
+  --paper:#f4f2fb; --surface:#ffffff; --surface2:#ece8fa; --ink:#1d1738; --muted:#5c5578;
+  --violet:#5b3df0; --violet-deep:#2a1a6e; --cyan:#008f86; --cyan-bright:#00c2b8;
+  --line:#d8d2ef; --good:#087f5b; --warn:#9a6a00; --bad:#b4233a; --gold:#8a6d1f;
+  --note-bg:#eefaf8; --warn-bg:#fff6e0; --formula-bg:#1d1738; --formula-ink:#e8f6ff;
+  --shadow:0 10px 30px rgba(42,26,110,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0d0a24; --surface:#171233; --surface2:#1f1850; --ink:#f0edff; --muted:#b3abd6;
+    --violet:#9d86ff; --violet-deep:#c9bcff; --cyan:#2ee6d6; --cyan-bright:#2ee6d6;
+    --line:#342a6e; --good:#4ade9e; --warn:#f2c94c; --bad:#ff8fa3; --gold:#e8c96a;
+    --note-bg:#0e2b33; --warn-bg:#33290e; --formula-bg:#07051a; --formula-ink:#c9f5ff;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid var(--cyan-bright);outline-offset:2px;border-radius:4px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:750;letter-spacing:.01em;margin-right:auto;display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:linear-gradient(135deg,var(--violet),var(--cyan-bright));
+  color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:18px}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;line-height:1.25}
+.lang{display:flex;border:1.5px solid var(--violet);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--violet-deep);padding:6px 16px;font-weight:700;min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--violet);color:#fff}
+.dl{border:1.5px solid var(--cyan);background:transparent;color:var(--cyan);border-radius:999px;padding:6px 16px;font-weight:700}
+.dl:hover{background:var(--note-bg)}
+.searchwrap{position:relative;flex:1 1 220px;max-width:420px}
+.searchwrap input{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:999px;
+  background:var(--paper);color:var(--ink);padding:8px 16px}
+.results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--shadow);overflow:hidden;max-height:60vh;overflow-y:auto}
+.results button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);
+  padding:10px 14px;border-bottom:1px solid var(--line);min-height:44px}
+.results button:last-child{border-bottom:0}
+.results button:hover{background:var(--surface2)}
+.results .r-title{font-weight:700;display:block}
+.results .r-snip{color:var(--muted);font-size:13.5px;display:block;line-height:1.45}
+.results .none{padding:12px 14px;color:var(--muted)}
+
+/* hero */
+.hero{max-width:1240px;margin:0 auto;padding:34px 20px 8px}
+.hero .kicker{color:var(--cyan);font-weight:750;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 8px}
+.hero h1{font-size:clamp(30px,5.2vw,52px);line-height:1.08;margin:0 0 12px;color:var(--violet-deep)}
+.hero .lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:820px;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px}
+.chips b{color:var(--violet-deep)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0 4px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;
+  display:grid;place-items:center;margin-bottom:8px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step strong{color:var(--ink);display:block;margin-bottom:2px}
+
+/* layout */
+.layout{max-width:1240px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;align-items:start}
+nav.toc{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 10px}
+nav.toc h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:2px 10px 10px;font-family:inherit}
+nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+nav.toc a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;color:var(--ink);
+  text-decoration:none;font-size:15px;line-height:1.35;min-height:40px}
+nav.toc a:hover{background:var(--surface2)}
+nav.toc a.active{background:var(--surface2);font-weight:700;color:var(--violet-deep)}
+nav.toc .num{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums;min-width:22px}
+main{min-width:0}
+section.chapter{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(20px,4vw,38px);margin-bottom:22px;scroll-margin-top:84px}
+.ch-head{display:flex;gap:16px;align-items:flex-start;border-bottom:2px solid var(--surface2);padding-bottom:14px;margin-bottom:16px}
+.ch-num{font-family:Georgia,serif;font-size:40px;line-height:1;color:var(--cyan);font-weight:700;min-width:52px}
+section.chapter h2{font-size:clamp(24px,3.6vw,34px);line-height:1.15;margin:2px 0 4px;color:var(--violet-deep)}
+.ch-sub{color:var(--muted);margin:0;font-size:16px}
+section.chapter h3{font-size:20px;margin:26px 0 8px;color:var(--violet-deep)}
+section.chapter p{margin:10px 0}
+section.chapter ul,section.chapter ol{margin:10px 0;padding-left:22px}
+section.chapter li{margin:6px 0}
+mark{background:#ffe58a;color:#1d1738;border-radius:2px;padding:0 1px}
+.note,.warn,.example{border-radius:14px;padding:14px 18px;margin:16px 0}
+.note{background:var(--note-bg);border:1px solid var(--cyan)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn)}
+.example{background:var(--surface2);border:1px dashed var(--violet)}
+.note strong,.warn strong,.example strong{display:block;margin-bottom:2px}
+.note p,.warn p,.example p{margin:4px 0}
+.formula{background:var(--formula-bg);color:var(--formula-ink);border-radius:14px;padding:14px 18px;margin:14px 0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.formula .lbl{display:block;font-family:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.tblwrap{margin:16px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;font-weight:700;padding:12px 14px 4px;color:var(--violet-deep)}
+th{background:var(--surface2);text-align:left;padding:10px 14px;font-size:13.5px;letter-spacing:.02em}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:var(--paper)}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;
+  padding:0 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:var(--paper);white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:1px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.good{background:var(--note-bg);color:var(--good);border:1px solid var(--good)}
+.pill.bad{background:var(--warn-bg);color:var(--bad);border:1px solid var(--bad)}
+.pill.mid{background:var(--surface2);color:var(--violet-deep);border:1px solid var(--violet)}
+.pill.warnp{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.universes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.universes li{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;
+  font-weight:650;font-size:14.5px}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:14.5px}
+.totop{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:40;border:0;border-radius:999px;background:var(--violet);color:#fff;padding:10px 18px;font-weight:700;
+  box-shadow:var(--shadow);display:none}
+.totop.show{display:block}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 14px 50px}
+  nav.toc{position:static}
+  nav.toc ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px}
+  .hero{padding:24px 16px 4px}
+  .searchwrap{order:3;flex-basis:100%;max-width:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .ch-num{font-size:30px;min-width:38px}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-top:1px solid var(--line);padding:8px 0}
+  tbody tr:first-child{border-top:0}
+  td{border-top:0;padding:4px 14px}
+  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:750;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--cyan)}
+  td:first-child{font-weight:700}
+}
+@media print{
+  :root{--paper:#fff;--surface:#fff;--surface2:#f0edfb;--ink:#111;--muted:#444;--line:#bbb;--violet-deep:#2a1a6e}
+  .topbar,.totop,.dl{display:none!important}
+  .layout{display:block;padding:0}
+  nav.toc{position:static;border:0;padding:0 0 18px}
+  section.chapter{border:0;border-radius:0;padding:18px 0;page-break-inside:auto}
+  .ch-head{page-break-after:avoid}
+  h3{page-break-after:avoid}
+  .note,.warn,.example,.formula,.tblwrap{page-break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark" aria-hidden="true">α</span>
+    <span>Structural Alpha Terminal<small id="brand-sub"></small></span></div>
+  <div class="searchwrap">
+    <input id="search" type="search" autocomplete="off" aria-label="Search">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button id="btn-es" type="button" aria-pressed="true">ES</button>
+    <button id="btn-en" type="button" aria-pressed="false">EN</button>
+  </div>
+  <button class="dl" id="download" type="button"></button>
+</header>
+
+<div class="hero" id="hero"></div>
+
+<div class="layout">
+  <nav class="toc" aria-label="Index"><h2 id="toc-title"></h2><ol id="toc"></ol></nav>
+  <main id="main"></main>
+</div>
+<footer id="footer"></footer>
+<button class="totop" id="totop" type="button"></button>
+
+<script>
+"use strict";
+var UNIVERSES=["AGRIBUSINESS","ASX","COPPER","ENERGY","FERTILIZERS","GDX-GDXJ","GLOBAL MINING TOP 50","JUNIOR","JUNIOR COPPER","LITHIUM","MSCI ACWI","NASDAQ100","PLATINUM","SEMICONDUCTORS","SIL-SILJ","SP500","STOXX600","URANIUM","US BANKS"];
+/* Block codes: p paragraph · h subheading · ul/ol list · note/warn/ex [title,text]
+   f formula · t table [caption,heads,rows] · u universe chips */
+var UI={
+ es:{brand:"Manual público de usuario",search:"Buscar en el manual… (p. ej. MA200, cortos, DTC)",
+  dl:"Descargar HTML",toc:"Índice · 15 capítulos",top:"↑ Volver arriba",
+  noRes:"Sin resultados para esa búsqueda.",kicker:"Structural Alpha Research · Terminal público",
+  h1:"Manual público de usuario",
+  lede:"Guía completa, en lenguaje claro, para quien descarga el Structural Alpha Terminal desde GitHub: qué mide, cómo se lee cada pantalla, cómo se interpretan sus indicadores y —igual de importante— qué no puede afirmar.",
+  chips:[["Foto técnica","25 dic 2026"],["Cortos FINRA/CIRO","15 dic 2026"],["ASIC","18 dic 2026"],["Insiders SEC","hasta 30 sep 2026"],["Idiomas","Español / English"]],
+  steps:[["1 · Empieza por el estado","Lee primero la amplitud y el volumen firmado del universo. Las dos cifras juntas dicen en qué estado está el mercado; una sola engaña."],
+   ["2 · Baja al valor","Del universo pasa al ranking y a la ficha del valor: distancia a la MA200, drawdown, fuerza relativa y volumen."],
+   ["3 · Cruza y contrasta","Cortos, insiders y macro son contexto, no señales. Comprueba siempre la fecha y el denominador de cada cifra."]],
+  foot:"Structural Alpha Research · Manual del terminal público. Material descriptivo y educativo: no es asesoramiento financiero ni una recomendación de compra o venta. Las cifras corresponden a la foto exportada indicada en cada capítulo; para datos nuevos, descarga una copia actualizada del terminal.",
+  formula:"Fórmula"},
+ en:{brand:"Public user manual",search:"Search the manual… (e.g. MA200, shorts, DTC)",
+  dl:"Download HTML",toc:"Contents · 15 chapters",top:"↑ Back to top",
+  noRes:"No results for that search.",kicker:"Structural Alpha Research · Public terminal",
+  h1:"Public user manual",
+  lede:"A complete plain-language guide for everyone who downloads the Structural Alpha Terminal from GitHub: what it measures, how to read each screen, how to interpret its indicators and —just as important— what it cannot claim.",
+  chips:[["Technical snapshot","25 Dec 2026"],["FINRA/CIRO shorts","15 Dec 2026"],["ASIC","18 Dec 2026"],["SEC insiders","through 30 Sep 2026"],["Languages","Español / English"]],
+  steps:[["1 · Start with the state","Read universe breadth and signed volume first. Together they describe the market's state; either one alone can mislead."],
+   ["2 · Go down to the stock","Move from the universe to the ranking and the stock card: MA200 distance, drawdown, relative strength and volume."],
+   ["3 · Cross-check","Short interest, insiders and macro are context, not signals. Always check the date and the denominator behind each figure."]],
+  foot:"Structural Alpha Research · Public terminal manual. Descriptive, educational material: not financial advice and not a buy or sell recommendation. Figures belong to the exported snapshot stated in each chapter; for newer data, download a fresh copy of the terminal.",
+  formula:"Formula"}
+};
+var ES=[
+{id:"intro",t:"Introducción",s:"Finalidad del terminal y metodología",
+ b:[["p","El Structural Alpha Terminal es una herramienta de <b>lectura estructural del mercado</b>. En lugar de mirar un índice o un valor aislado, observa cuántos valores participan en un movimiento y con qué volumen lo hacen. La pregunta que responde no es «¿qué compro?», sino «¿en qué estado está este mercado y qué valores lo lideran o lo lastran?»."],
+ ["p","Es un único archivo HTML que se abre en el navegador. Contiene una <b>foto exportada de solo lectura</b>: no hay cotizaciones en tiempo real, no se conecta a ninguna base de datos y no envía tus datos a ningún servidor. Cuando se publica una foto nueva en GitHub hay que descargar el archivo otra vez; la copia antigua no se actualiza sola."],
+ ["h","La metodología en dos magnitudes"],
+ ["p","Toda la lectura se apoya en dos porcentajes que siempre deben mirarse juntos:"],
+ ["ul",["<b>Amplitud (breadth):</b> porcentaje de valores del universo que cotizan por encima de su media móvil de 200 sesiones (MA200). Mide <i>participación en la tendencia</i>.",
+ "<b>Volumen firmado positivo:</b> porcentaje de valores cuyo indicador individual de volumen firmado es positivo. Mide <i>participación del volumen según la dirección del precio</i>, no entradas ni salidas reales de dinero."]],
+ ["p","Con esas dos cifras, cada universo se describe con uno de cuatro estados estructurales (capítulo 5), con el mismo criterio para todos los universos y todas las semanas. No hay percentiles ni referencias móviles: ambas magnitudes se leen siempre en la misma escala."],
+ ["note","Cómo leer cualquier pantalla",["Primero el estado del universo, después el ranking, por último la ficha del valor. Y ante cualquier cifra, tres preguntas: ¿de qué fecha es?, ¿sobre qué denominador se calcula?, ¿qué nivel cambiaría la lectura?"]],
+ ["h","Fechas de esta edición"],
+ ["p","Cada bloque de datos tiene su propia fecha de corte. Mezclarlas sin mirarlas es el error más frecuente:"],
+ ["t","Fechas de corte por bloque",["Bloque","Fecha de la foto"],[
+  ["Datos técnicos (precios, rankings, amplitud)","Semana técnica cerrada el 25 de diciembre de 2026"],
+  ["Posiciones cortas FINRA (EE. UU.) y CIRO (Canadá)","Informe del 15 de diciembre de 2026"],
+  ["Posiciones cortas ASIC (Australia)","18 de diciembre de 2026"],
+  ["Posiciones COT (CFTC)","Informe del 21 de diciembre de 2026"],
+  ["Tipos de cambio BCE","24 de diciembre de 2026"],
+  ["Macro Lab","Captura del 27 de diciembre de 2026; series hasta el 16, 22 o 24 de diciembre según la serie"],
+  ["Insiders SEC (Form 4)","Trimestres 2023Q1–2026Q3; cierre el 30 de septiembre de 2026"]]],
+ ["warn","Lo que el terminal no es",["No da recomendaciones de inversión, no valora empresas por fundamentales, no ejecuta órdenes y no predice. Describe estructura y participación. Cualquier decisión es del lector, con su propio análisis."]],
+ ["p","El terminal funciona mejor en pantalla grande: las tablas son anchas y en el móvil se leen peor. No se certifica compatibilidad con un navegador concreto; usa una versión actualizada. Tampoco se promete una cadencia fija de publicación de nuevas fotos."]]},
+
+{id:"nav",t:"Navegación",s:"Menús, buscador, temas y atajos",
+ b:[["p","La navegación se organiza en tres áreas. Todo lo demás —buscador, idioma, tema— está siempre visible en la parte superior."],
+ ["t","Las tres áreas del terminal",["Área","Pantallas"],[
+  ["<b>Markets / Mercados</b>","Markets (Mercados) · Universes and rankings (Universos y rankings) · Macro · COT and FX · Macro Lab · Compare universes (Comparar universos) · Relative rotation (Rotación relativa)"],
+  ["<b>Signals / Señales</b>","Structural radar (Radar estructural) · Structure map (Mapa estructural) · Divergence scanner (Scanner de divergencias) · Short interest (Posiciones cortas) · Insider lab (Laboratorio de insiders) · Alerts (Alertas)"],
+  ["<b>Research / Investigación</b>","Automatic report (Informe automático) · Watchlist (Lista de seguimiento)"]]],
+ ["h","Buscador global"],
+ ["p","Escribe al menos <b>2 caracteres</b> del ticker o del nombre. Los resultados se muestran por <b>valor × universo</b>: si una empresa pertenece a tres universos, aparece tres veces, porque su ranking y su fuerza relativa dependen del universo en el que la mires."],
+ ["p","Al abrir un resultado llegas a la <b>ficha del valor</b>: su estructura dentro de ese universo (rankings, distancia a la MA200, drawdown, volumen firmado, fuerza relativa) y un gráfico semanal de precio frente a MA200 con los <b>52 últimos cierres semanales</b>."],
+ ["h","Idioma y temas"],
+ ["ul",["El terminal arranca en <b>inglés</b>; el selector ES/EN traduce toda la interfaz.",
+ "Hay <b>cinco temas</b> de color; el inicial es <b>Violeta y cian</b>.",
+ "No consta que el idioma o el tema elegidos se recuerden al recargar el archivo: puede que tengas que volver a elegirlos."]],
+ ["h","Atajos de teclado"],
+ ["t","Atajos disponibles",["Tecla","Destino"],[
+  ["<span class='kbd'>1</span>","Mercados"],["<span class='kbd'>2</span>","Universos y rankings"],
+  ["<span class='kbd'>3</span>","Macro · COT y divisas"],["<span class='kbd'>4</span>","Comparar universos"],
+  ["<span class='kbd'>5</span>","Radar estructural"],["<span class='kbd'>6</span>","Posiciones cortas"],
+  ["<span class='kbd'>7</span>","Laboratorio de cortos"],["<span class='kbd'>8</span>","Macro Lab"],
+  ["<span class='kbd'>9</span>","Alertas"],["<span class='kbd'>b</span>","Laboratorio de insiders"],
+  ["<span class='kbd'>g</span>","Mapa estructural"],["<span class='kbd'>t</span>","Rotación relativa"],
+  ["<span class='kbd'>d</span>","Scanner de divergencias"],["<span class='kbd'>a</span>","Informe automático"],
+  ["<span class='kbd'>/</span>","Buscar"],["<span class='kbd'>?</span>","Ayuda de atajos"],
+  ["<span class='kbd'>Esc</span>","Cerrar diálogo / salir del campo"]]],
+ ["p","La Watchlist no tiene atajo: se entra desde el área Research / Investigación."],
+ ["h","Tablas y símbolos"],
+ ["ul",["Las columnas de las tablas son <b>ordenables</b>: pulsa el encabezado para ordenar; vuelve a pulsar para invertir el orden.",
+ "El guion <b>—</b> significa <b>dato ausente</b>, nunca cero. Un valor sin histórico suficiente no tiene ranking global, y eso no es ni bueno ni malo: es desconocido.",
+ "Los porcentajes de universo llevan siempre su <b>denominador</b> (valores con dato válido). Si un universo tiene 172 valores pero solo 160 tienen MA200 válida, la amplitud se calcula sobre 160."]]]},
+
+{id:"mercados",t:"Mercados",s:"Los 19 universos de análisis",
+ b:[["p","El terminal analiza <b>19 universos</b>: conjuntos de valores agrupados por índice, sector o tema. Son estos, con su nombre exacto en pantalla:"],
+ ["u"],
+ ["h","Tres cosas que debes saber de los universos"],
+ ["ol",["<b>Se solapan.</b> Una misma empresa puede estar en varios universos a la vez (por ejemplo, una minera de plata puede aparecer en SIL-SILJ, en GLOBAL MINING TOP 50 y en MSCI ACWI). Por eso los totales de varios universos no se suman: contarías dos veces el mismo valor.",
+ "<b>La composición cambia.</b> Los universos reflejan la composición vigente en la foto; los índices incorporan y retiran valores, y las listas temáticas se revisan. El histórico semanal enlaza los valores actuales hacia atrás, así que no es la composición histórica exacta de cada semana pasada.",
+ "<b>El tamaño importa al leer.</b> En un universo de 50 valores, un solo valor mueve la amplitud 2 puntos; en uno de 1.700, apenas se nota. Compara estados y trayectorias, no decimales."]],
+ ["h","El retorno medio no es un índice"],
+ ["p","Cuando el terminal muestra el «retorno medio» de un universo, es la <b>media simple de los retornos semanales de sus valores</b>: cada valor pesa lo mismo, sea gigante o diminuto. No es un índice invertible, no está ponderado por capitalización y no coincide con el ETF o índice de referencia del sector. Sirve para comparar la temperatura interna entre universos, no para medir cuánto habrías ganado."],
+ ["ex","Ejemplo",["Si un universo de 4 valores sube +10%, +2%, −1% y −3% en la semana, su retorno medio es +2%. Un índice ponderado por capitalización podría haber caído si el valor que más pesa es el que bajó. Ambas cifras son «correctas»: miden cosas distintas."]],
+ ["p","La pantalla de Mercados resume los 19 universos con su estado (capítulo 5), amplitud, volumen firmado y retorno medio. Es el punto de partida recomendado de cada semana: primero el mapa completo, luego el detalle."]]},
+
+{id:"rankings",t:"Rankings",s:"Ranking semanal y global",
+ b:[["p","Cada universo ordena a sus valores de dos maneras. Entender la diferencia evita el error clásico de perseguir el valor que más subió esta semana creyendo que es el más fuerte."],
+ ["t","Los dos rankings",["","Ranking semanal","Ranking global"],[
+  ["Qué ordena","Retorno de la última semana, de mayor a menor","Fortaleza relativa compuesta en varios horizontes"],
+  ["Horizontes","1 semana","Varios plazos, de corto a largo"],
+  ["Cómo se interpreta","Puesto directo por retorno semanal","Combina la fortaleza en esos plazos; un puesto menor indica mayor consistencia"],
+  ["Qué premia","El impulso inmediato","La consistencia en todos los plazos"]]],
+ ["warn","«Global» no significa entre universos",["El ranking global es global <i>en el tiempo</i>, no en el espacio: se calcula <b>dentro de cada universo</b>. Un nº 1 global en JUNIOR COPPER y un nº 1 global en SP500 no son comparables entre sí; cada uno lidera su propio conjunto."]],
+ ["p","El ranking global combina la fortaleza relativa del valor en diferentes horizontes temporales, de corto a largo plazo. Premia la consistencia: un valor que se mantiene fuerte en varios plazos ocupa un puesto mejor que otro que solo destaca en uno. Este manual no detalla los periodos, las ponderaciones ni el procedimiento de cálculo; para utilizarlo basta saber que un puesto menor indica un liderazgo más consistente dentro del universo."],
+ ["p","Si el histórico disponible es insuficiente, el ranking global se muestra como <b>—</b> (no disponible), no se estima. Un valor recién salido a bolsa puede liderar el semanal y no tener global."],
+ ["h","Columnas de la tabla de ranking"],
+ ["t","Qué significa cada columna",["Columna","Lectura"],[
+  ["Rank semanal / global","Puestos descritos arriba"],
+  ["Ticker y compañía","Símbolo de la cotización en su mercado y nombre"],
+  ["Cierre","Último cierre de la foto, en la divisa de cotización"],
+  ["1W · 4W · 3M","Retorno en 1 semana, 4 semanas y 3 meses"],
+  ["Distancia MA200","% del precio por encima (+) o por debajo (−) de su MA200"],
+  ["DD 52W","Drawdown: % por debajo del máximo cierre de 52 semanas"],
+  ["Volumen firmado","Indicador individual de participación del volumen según la dirección del precio, en % (capítulo 5)"],
+  ["RS 1W · RS 4W","Fuerza relativa frente a la referencia del terminal"],
+  ["Volumen relativo","Volumen reciente frente a su media habitual (×)"]]],
+ ["ex","Ejemplo de lectura",["Un valor 8º semanal y 1º global ha tenido una semana buena sin ser la mejor, pero lidera en el conjunto de plazos: liderazgo consistente. Un valor 1º semanal y 90º global ha explotado esta semana desde muy abajo: puede ser el inicio de algo o un rebote técnico; el ranking por sí solo no lo distingue."]],
+ ["p","Ordena la tabla por cualquier columna para cambiar la pregunta: por DD 52W ves quién está más castigado; por distancia a la MA200, quién está más extendido o más hundido; por volumen firmado, dónde la participación del volumen acompaña más —o menos— a la dirección del precio."]]},
+
+{id:"indicadores",t:"Indicadores",s:"MA200, amplitud, volumen firmado, fuerza relativa y drawdown",
+ b:[["h","MA200 y distancia a la MA200"],
+ ["p","La MA200 es la media móvil de 200 sesiones: la referencia de tendencia de largo plazo del terminal. La <b>distancia</b> expresa dónde está el precio respecto a ella."],
+ ["f","Distancia MA200 (%) = (cierre ÷ MA200 − 1) × 100"],
+ ["p","Positiva: el valor cotiza sobre su media (tendencia de fondo favorable). Negativa: bajo ella. La magnitud importa tanto como el signo: +3% es «acaba de cruzar»; +80% es «muy extendido», con mucho aire hasta la media si corrige. El terminal no especifica en pantalla si la media es simple o exponencial ni los ajustes aplicados a los precios; no asumas un tipo concreto al replicar cifras fuera."],
+ ["h","Amplitud (breadth)"],
+ ["f","Amplitud (%) = valores sobre su MA200 ÷ valores con MA200 válida × 100"],
+ ["p","El denominador son los valores <b>con dato válido</b>, no el total del universo. Una amplitud del 62% dice: de cada 100 valores que se pueden medir, 62 están en tendencia alcista de fondo."],
+ ["h","Volumen firmado"],
+ ["p","El <b>volumen firmado de un valor</b> es un indicador individual que resume, en un porcentaje entre −100% y +100%, cómo se reparte su volumen reciente según la dirección del precio: positivo cuando el volumen acompaña predominantemente a las sesiones de subida; negativo cuando acompaña a las de bajada; cercano a cero cuando la participación está equilibrada."],
+ ["p","Es una medida de <i>participación</i>, no de flujos: no representa dinero que entra o sale del valor, ni compras netas, ni acumulación confirmada. Cada operación tiene comprador y vendedor; el indicador solo describe en qué tipo de sesiones se concentró el volumen."],
+ ["p","Distinto es el <b>volumen firmado positivo de un universo</b>: el porcentaje de valores con dato válido cuyo indicador individual es positivo. Es una magnitud de amplitud —cuántos valores participan—, no un volumen agregado ni un flujo neto."],
+ ["p","Ambas magnitudes se leen juntas pero no se sustituyen: el indicador individual describe a un valor; el porcentaje del universo describe cuán extendida está esa participación entre sus valores."],
+ ["warn","La confusión más importante del terminal",["Un volumen firmado positivo del 70% en un universo significa que 7 de cada 10 valores medibles tienen su indicador individual en positivo, aunque el volumen total del universo haya bajado. Y un valor con +40% no ha recibido «entradas netas» del 40%: su volumen reciente se concentró en sesiones de subida."]],
+ ["h","Fuerza relativa (RS)"],
+ ["p","La RS compara el retorno del valor con el de la referencia que usa el terminal en el mismo plazo (RS 1W, RS 4W). Positiva: el valor lo hace mejor que la referencia; negativa: peor. La interfaz no identifica esa referencia en pantalla, así que este manual no le pone nombre: interpreta el signo y la evolución, no el nivel absoluto frente a un índice concreto."],
+ ["h","Drawdown de 52 semanas (DD 52W)"],
+ ["f","DD 52W (%) = (cierre ÷ máximo cierre de 52 semanas − 1) × 100"],
+ ["p","Se mide contra el <b>máximo cierre</b>, no contra el máximo intradía. 0% es estar en máximos; −50% es cotizar a mitad de precio de su mejor cierre del año. Es una medida de daño acumulado, no de baratura: un −70% puede seguir cayendo."],
+ ["h","Volumen relativo"],
+ ["p","El volumen relativo compara la actividad reciente de un valor con su nivel habitual y se expresa como múltiplo (×): 1× es lo normal; 2×, el doble de actividad de lo habitual; 0,5×, la mitad."],
+ ["p","Se lee junto al precio: una subida con 3× de volumen tiene más participación detrás que la misma subida con 0,6×, y una caída con volumen relativo alto indica más participación en el movimiento que la misma caída con volumen escaso. Por sí solo no dice si el movimiento continuará."],
+ ["h","Los cuatro estados del mercado"],
+ ["p","Combinando amplitud y volumen firmado positivo, cada universo se describe con uno de cuatro estados estructurales. Los estados resumen la situación; no son señales de compra o venta, y siempre deben leerse junto a las dos magnitudes y su evolución:"],
+ ["t","Los cuatro estados estructurales",["Estado","Qué describe"],[
+  ["<span class='pill good'>Tendencia confirmada</span>","La mayoría de los valores cotiza sobre su MA200 y la participación del volumen acompaña: tendencia y participación alineadas a favor."],
+  ["<span class='pill mid'>Reparación temprana</span>","Pocos valores han recuperado su MA200, pero la participación del volumen ya acompaña en buena parte del universo: posible suelo en construcción, aún sin confirmar por la tendencia."],
+  ["<span class='pill bad'>Deterioro</span>","La participación del volumen se ha vuelto contraria, aunque la amplitud aún parezca sana: la estructura se debilita por dentro."],
+  ["<span class='pill warnp'>Sin señal clara</span>","Amplitud y participación no apuntan en la misma dirección con suficiente claridad: el universo está en transición o en equilibrio."]]],
+ ["ex","Ejemplo de lectura",["Un universo con amplitud baja —pocos valores sobre su MA200— pero con volumen firmado positivo en 6 de cada 10 valores encaja en <b>Reparación temprana</b>: la participación mejora antes que la tendencia. Si con el tiempo la amplitud se recupera y la participación se mantiene, la lectura pasaría a <b>Tendencia confirmada</b>; si en cambio la participación se gira en contra, pasaría a <b>Deterioro</b> aunque la amplitud apenas se hubiera movido. Al citar un estado, acompáñalo siempre de las dos magnitudes, su fecha y su denominador."]],
+ ["p","La Reparación temprana es el estado más delicado de interpretar: describe participación del volumen a favor en un mercado aún dañado. Puede ser el suelo de un ciclo o un rebote dentro de una caída mayor; el estado describe, no resuelve."]]},
+
+{id:"momentum",t:"Momentum y volumen",s:"Filtros personalizables",
+ b:[["p","Dentro de la tabla de ranking, el filtro <b>Momentum + Volume</b> marca los valores que cumplen a la vez las condiciones que tú definas. No es una puntuación ni un ranking nuevo: es un resaltado para cribar."],
+ ["t","Condiciones por defecto",["Condición","Umbral inicial"],[
+  ["Retorno 3M","&gt; 0%"],["Retorno 4W","&gt; 0%"],
+  ["Volumen relativo","&gt; 1×"],["Volumen firmado","&gt; 0%"]]],
+ ["ul",["Las cuatro condiciones son <b>editables</b> y se comparan siempre con «mayor que» (&gt;). Sube los umbrales para exigir más; baja alguno para aflojar el cribado.",
+ "Solo cuentan las condiciones <b>marcadas</b>: desmarca una para ignorarla sin perder su umbral.",
+ "El botón de activación enciende las cuatro y <b>ordena la tabla por retorno 4W descendente</b>.",
+ "<b>Limpiar</b> desactiva el filtro conservando tus umbrales; <b>Restablecer</b> vuelve a los valores 0 / 0 / 1 / 0."]],
+ ["ex","Ejemplo",["Con los umbrales por defecto, un valor con 3M +18%, 4W +6%, volumen relativo 1,4× y firmado +22% queda marcado: sube en dos plazos, con más volumen del habitual y volumen firmado positivo. Si exiges volumen relativo &gt; 2×, ese mismo valor deja de marcarse: el filtro responde a tu exigencia, no a una verdad del mercado."]],
+ ["warn","Sin puntuación compuesta",["El terminal no combina las condiciones en un «score». Un valor que cumple por poco las cuatro y otro que las supera con holgura se marcan igual. La distancia a cada umbral la juzgas tú mirando las columnas."]],
+ ["p","Úsalo como embudo: primero el estado del universo, después el filtro para quedarte con los valores con impulso y participación, y por último la ficha individual y el contexto de cortos e insiders antes de cualquier conclusión."]]},
+
+{id:"mapa",t:"Mapa estructural",s:"Estados y evolución de los mercados",
+ b:[["p","El <b>Mapa estructural</b> dibuja cada universo como un punto: en horizontal, su <b>amplitud</b>; en vertical, su <b>volumen firmado positivo</b>. Las líneas del 50% en ambos ejes dividen el plano en cuatro cuadrantes:"],
+ ["t","Cuadrantes del mapa (líneas 50 / 50)",["Cuadrante","Posición","Lectura"],[
+  ["<b>Fortaleza</b>","Amplitud ≥ 50% y firmado ≥ 50%","Tendencia y participación a favor"],
+  ["<b>Posible distribución</b>","Amplitud ≥ 50% y firmado &lt; 50%","Precios aún altos, participación del volumen en contra"],
+  ["<b>Posible acumulación</b>","Amplitud &lt; 50% y firmado ≥ 50%","Precios dañados, participación del volumen a favor"],
+  ["<b>Debilidad</b>","Amplitud &lt; 50% y firmado &lt; 50%","Tendencia y participación en contra"]]],
+ ["warn","Cuadrante y estado no son lo mismo",["Las líneas del mapa dividen el plano por la mitad de cada magnitud, mientras que el estado estructural (capítulo 5) valora la combinación completa de amplitud y participación. Un universo puede estar en el cuadrante Fortaleza y seguir «Sin señal clara» como estado. Son dos lecturas distintas: el mapa orienta, el estado resume."]],
+ ["p","Cada punto puede mostrar su <b>trayectoria de 4, 8 o 12 semanas</b>: de dónde viene el universo importa tanto como dónde está. Un punto en Posible acumulación que viene de Debilidad y sube en vertical cuenta una historia distinta que uno que cae desde Fortaleza. El color refleja el cambio de amplitud en 4 semanas (Δ en puntos porcentuales)."],
+ ["h","Radar estructural"],
+ ["p","El Radar ordena los universos por su <b>evolución</b> en 4, 8 o 12 semanas: cambios de amplitud y de firmado en puntos porcentuales, y retorno relativo compuesto frente a MSCI ACWI calculado con las medias semanales de cada universo. Sus etiquetas son descriptivas —qué se está reparando, qué se deteriora— no señales de compra o venta."],
+ ["h","Comparar universos"],
+ ["p","Puedes superponer hasta <b>8 universos</b> para comparar su amplitud, firmado y retorno medio en el tiempo. Recuerda que los universos se solapan: comparar GDX-GDXJ con GLOBAL MINING TOP 50 es comparar dos fotos con muchos valores repetidos, no dos mundos independientes."],
+ ["h","Rotación relativa"],
+ ["p","La Rotación relativa sitúa cada universo según su fuerza frente a la referencia en 12 semanas y su cambio en 4 semanas (Δ4S), en cuatro cuadrantes: <b>Liderando, Debilitándose, Mejorando y Rezagado</b>. Es un modelo propio del terminal, inspirado en la idea de rotación pero <b>no es el gráfico RRG</b> comercial ni usa sus fórmulas. Léelo como un mapa de momento relativo, no como una señal."]]},
+
+{id:"alertas",t:"Alertas",s:"Cruces de MA200 y cambios de ranking",
+ b:[["p","Las Alertas resumen <b>qué ha cambiado</b> respecto a la semana anterior. No son avisos en tiempo real ni notificaciones: son una lista de cambios dentro de la foto semanal."],
+ ["t","Tipos de alerta",["Alerta","Qué detecta"],[
+  ["Cambios de lectura","Universos cuyo estado (capítulo 5) es distinto al de la semana anterior"],
+  ["Cruces de MA200","Valores que han cruzado su MA200 hacia arriba o hacia abajo"],
+  ["Divergencias de universo","Divergencias precalculadas entre precio y participación"],
+  ["Saltos de ranking","Mayores subidas y caídas del ranking semanal"],
+  ["Máximos de 52 semanas","Valores en máximos o cerca de ellos"]]],
+ ["warn","Los totales cuentan valor × universo",["Un mismo valor en tres universos puede generar tres alertas. Los totales son de <b>pertenencias</b>, no de empresas únicas. Antes de concluir «hay 200 cruces alcistas», comprueba cuántas empresas distintas hay detrás."]],
+ ["h","Scanner de divergencias"],
+ ["p","El scanner busca valores donde el precio y el volumen firmado cuentan historias opuestas en el plazo que muestra la pantalla:"],
+ ["p","<b>Divergencia alcista:</b> el precio ha caído con claridad, pero el volumen firmado del valor es positivo: la participación del volumen no acompaña a la caída. <b>Divergencia bajista:</b> el precio ha subido con claridad, pero el volumen firmado es negativo: la subida no tiene el respaldo de la participación."],
+ ["ul",["Los umbrales que definen «con claridad» se ven y se editan en la propia pantalla: súbelos para exigir divergencias más extremas; bájalos para ver más candidatos.",
+ "Filtros opcionales: exigir posición respecto a la MA200 y fuerza relativa alineada con la divergencia.",
+ "Es un <b>cribado exploratorio</b>: no es una divergencia clásica de oscilador (RSI/MACD) ni una señal validada estadísticamente, y una divergencia alcista no confirma acumulación. Sirve para encontrar candidatos a mirar, no para concluir."]],
+ ["ex","Ejemplo",["Un valor que cae con claridad en el plazo del scanner pero mantiene el volumen firmado en positivo aparece como divergencia alcista: el precio baja, pero la participación del volumen no acompaña a la caída. Puede anticipar un suelo… o puede ser que el volumen de los días de rebote pese más mientras la caída continúa. El scanner abre la pregunta; la ficha y el contexto la responden."]]]},
+{id:"macro",t:"Macro Lab",s:"Liquidez, tipos reales y regímenes macroeconómicos",
+ b:[["h","Antes: Macro · COT y divisas"],
+ ["p","La pantalla Macro · COT and FX reúne dos bloques. El <b>COT</b> muestra el posicionamiento en futuros del informe Legacy de la CFTC para GOLD, SILVER, COPPER, CRUDE OIL, EURO FX y USD INDEX: posiciones netas de comerciales y no comerciales. La fecha es la del <b>informe</b> (cierre de posiciones), no la de publicación, que llega días después; en esta exportación no se superpone el precio."],
+ ["p","Las <b>divisas del BCE</b> son 9 pares con base euro, expresados en unidades de divisa por euro. Son tipos de referencia oficiales, <b>no cotizaciones negociables</b>: sirven para contexto, no para ejecutar."],
+ ["h","Macro Lab: liquidez neta estimada"],
+ ["f","Liquidez neta estimada = activos de la Reserva Federal − cuenta del Tesoro (TGA) − reverse repo"],
+ ["ul",["Se calcula solo en los <b>miércoles en que coinciden</b> las tres series; no se interpolan huecos.",
+ "Las <b>reservas bancarias no se restan</b>: son parte de lo que la liquidez alimenta, no un drenaje en esta definición.",
+ "Es una estimación de liquidez del sistema, <b>no flujos hacia los mercados</b>: que suba no significa que ese dinero compre acciones o metales."]],
+ ["p","El laboratorio incluye series de la Fed/FRED: tipos nominales y reales, la curva <b>10 años − 2 años</b> y la compensación de inflación implícita."],
+ ["f","Compensación de inflación 10A = tipo nominal 10A − tipo real 10A"],
+ ["p","Esa diferencia incluye primas de riesgo y de liquidez, así que no es una previsión pura de inflación. Puedes ver el panel general, cada serie por separado, compararla con la estructura de un universo y consultar <b>correlaciones de Pearson contemporáneas</b> (mismo periodo, sin adelantos ni retardos)."],
+ ["h","Regímenes macroeconómicos"],
+ ["p","El régimen combina el cambio en 4 semanas de la liquidez (en %) y del tipo real (en puntos porcentuales):"],
+ ["t","Regímenes según Δ4S de liquidez y tipo real",["Régimen","Liquidez","Tipo real"],[
+  ["<b>Expansión</b>","Sube ↑","Baja ↓"],
+  ["<b>Expansión con tensión</b>","Sube ↑","Sube ↑"],
+  ["<b>Contracción con alivio</b>","Baja ↓","Baja ↓"],
+  ["<b>Contracción</b>","Baja ↓","Sube ↑"],
+  ["<b>Neutral / mixto</b>","Dentro de las bandas editables","Dentro de las bandas editables"]]],
+ ["ul",["Las bandas de neutralidad son <b>editables</b>: con bandas anchas, más semanas caen en Neutral/mixto.",
+ "Si falta una observación, <b>no se clasifica</b> esa semana; no se rellena.",
+ "La matriz de sensibilidad muestra correlaciones históricas entre series y universos. Correlación no es causalidad, ni predicción, ni un backtest de estrategia.",
+ "Las fechas son de <b>observación</b>, no de publicación, y las series macro se revisan: el dato que ves hoy puede diferir del que se conocía en su día (vintages)."]],
+ ["ex","Ejemplo",["Si en 4 semanas la liquidez neta sube +1,2% y el tipo real baja 0,15 puntos, el régimen es Expansión. Eso describe el viento macro de fondo; no dice que un universo concreto vaya a subir, ni cuándo."]]]},
+
+{id:"cortos",t:"Posiciones cortas",s:"FINRA, CIRO, ASIC y Days to Cover",
+ b:[["p","Las posiciones cortas son acciones vendidas en corto y aún no recompradas, según los informes oficiales de cada mercado: <b>FINRA</b> en EE. UU., <b>CIRO</b> en Canadá y <b>ASIC</b> en Australia. Es una foto de posiciones declaradas en una fecha, <b>no el volumen diario</b> de ventas en corto."],
+ ["h","Cobertura: lo no reportado es desconocido"],
+ ["p","La pantalla distingue cobertura <b>total</b> y <b>elegible</b>, siempre con denominadores. Un valor «no reportado» o «fuera de cobertura» significa <b>desconocido, nunca cero</b>: puede no cotizar en un mercado que declara, o no alcanzar el umbral de publicación. En esta foto, solo <b>ASIC</b> aporta además el porcentaje corto declarado; FINRA y CIRO dan acciones."],
+ ["h","Cambio en ≈4 semanas y precio alineado"],
+ ["ul",["El cambio de cortos compara con la observación en o antes de <b>informe − 28 días</b>; el intervalo real entre ambas fechas se muestra, porque no siempre son 28 días exactos.",
+ "No hay ajuste por operaciones societarias: un split puede inflar el número de acciones cortas sin que nadie haya vendido más.",
+ "El precio «alineado» usa los cierres semanales próximos a las fechas de los informes de cortos, para comparar precio y cortos en ventanas coherentes."]],
+ ["h","Days to Cover (DTC)"],
+ ["f","DTC = acciones en corto ÷ volumen medio diario"],
+ ["ul",["El DTC de <b>FINRA es el oficial</b> publicado por FINRA.",
+ "El de <b>CIRO y ASIC es estimado</b> por el terminal: acciones en corto divididas por el volumen medio diario reciente hasta la fecha del informe.",
+ "DTC no es el tiempo real que tardarían en cerrarse los cortos ni la probabilidad de un <i>short squeeze</i>: el volumen cambia, y no todo el volumen puede dedicarse a recomprar. Es una medida de <b>tensión potencial</b>, no un pronóstico."]],
+ ["ex","Ejemplo",["2 millones de acciones en corto con un volumen medio de 400.000 al día dan un DTC de 5 días. Si el volumen se duplica por una noticia, el DTC «real» se reduce a la mitad sin que cambie ni una acción corta. Por eso el DTC se lee junto al volumen relativo y la estructura, nunca solo."]],
+ ["p","Las empresas con doble cotización se tratan <b>por plaza</b>: los cortos declarados en Toronto y en Nueva York son fotos separadas de mercados distintos. Al pulsar una fila con datos puedes ver su <b>histórico individual de 52 semanas</b> de posiciones cortas."]]},
+
+{id:"labcortos",t:"Laboratorio de cortos",s:"Explicación de sus cinco herramientas",
+ b:[["p","El Laboratorio de posiciones cortas cruza los cortos declarados con la estructura técnica. Tiene cinco herramientas; ninguna produce una puntuación única ni una recomendación."],
+ ["h","1 · Mapa de tensión de cobertura"],
+ ["p","Dispersión con la <b>distancia a la MA200</b> en horizontal y el <b>DTC</b> en vertical. El color indica el signo del volumen firmado, un anillo marca cortos crecientes en ≈4 semanas y el tamaño del punto crece con el cambio absoluto de cortos. El umbral de DTC por defecto es <b>5 días</b> (editable: 3, 5, 10, 15…). La esquina interesante es arriba a la derecha: valores sobre su media con mucho corto pendiente; la de arriba a la izquierda, valores hundidos con mucho corto, es tensión de otro tipo."],
+ ["h","2 · Radar de divergencias precio / cortos"],
+ ["p","Clasifica cada valor por la combinación de precio y cortos en la ventana alineada: precio sube o baja × cortos suben o bajan, más la categoría <b>sin variación</b>. Precio subiendo con cortos subiendo puede ser escepticismo o cobertura de posiciones largas; que sea <i>compatible</i> con cobertura <b>no prueba</b> que lo sea."],
+ ["h","3 · Presión bajista por universo"],
+ ["p","Para cada universo: qué porcentaje de valores supera el umbral de DTC, tiene cortos crecientes o presenta el cruce estructural que la pantalla define, con sus datos técnicos disponibles (no exige aumento de cortos). Todo con <b>numeradores y denominadores</b>, y evolución de 52 semanas construida con la <b>composición actual enlazada</b> hacia atrás: es una lectura de la cesta de hoy en el pasado, <b>no un backtest point-in-time</b> de la cesta de entonces. Seleccionar una fuente (FINRA/CIRO/ASIC) restringe las métricas, no el tamaño del universo."],
+ ["h","4 · Líderes emergentes"],
+ ["p","Busca valores que aún no lideran su universo pero están mejorando en varios frentes a la vez, con posiciones cortas pendientes que podrían añadir tensión si la mejora continúa."],
+ ["p","Para ello considera, en conjunto, la evolución reciente del ranking global, el volumen firmado, la fuerza relativa, la posición y trayectoria respecto a la MA200 y la situación de los cortos —nivel de DTC y evolución de las posiciones—. Los parámetros visibles en pantalla, como el tramo del ranking que se considera «aún no líder», la distancia máxima a la MA200 o el umbral de DTC, se pueden ajustar; el resto de la selección es interno."],
+ ["p","No hay puntuación ni orden de mérito: un valor aparece o no aparece. Que aparezca significa «reparación en curso con corto pendiente, merece estudio», no que vaya a liderar ni que sea una compra. Que no aparezca tampoco descarta nada: puede fallar en un solo frente."],
+ ["h","5 · Recuperación tras correcciones"],
+ ["p","Estudia valores muy castigados —con el nivel de drawdown que selecciones en pantalla— que muestran signos de reparación técnica en su participación de volumen, su fuerza relativa y su trayectoria respecto a la MA200. Es una herramienta para vigilar posibles suelos en valores dañados, no una lista de «gangas»: un drawdown profundo describe daño, no baratura."],
+ ["p","Incluye un <b>estudio histórico descriptivo de eventos</b>: qué ocurrió en las semanas siguientes a episodios pasados de corrección con reparación (mediana, media, porcentaje de casos positivos y porcentaje que recuperó la MA200), siempre con su <b>N</b> de eventos y suprimiendo resultados con muy pocos casos. Describe lo que pasó en episodios seleccionados de la cesta actual; no es un backtest de una estrategia operable ni una predicción de lo que ocurrirá. Ese estudio no usa cortos históricos, porque las fechas de publicación históricas no están verificadas."],
+ ["warn","Cómo usar el laboratorio",["Las cinco herramientas responden preguntas distintas: tensión (1), desacuerdo precio/cortos (2), presión por sector (3), reparación temprana (4) y comportamiento histórico tras caídas (5). Si varias apuntan al mismo valor, tienes un candidato a estudiar en profundidad — fundamentales, noticias, liquidez —, no una conclusión."]]]},
+
+{id:"insiders",t:"Laboratorio de insiders",s:"Compras declaradas y limitaciones",
+ b:[["p","El Laboratorio de insiders recoge <b>candidatos prioritarios de compra</b> declarados en el formulario <b>SEC Form 4</b> con código de transacción <b>P</b>, seleccionados con un criterio conservador. Solo eso. Conviene leer las limitaciones antes que las listas:"],
+ ["ul",["<b>Solo compras candidatas.</b> No incluye ventas, así que no hay «compras netas» ni balance comprador/vendedor.",
+ "<b>Sin importes</b> y con la divisa del precio <b>no verificada</b>: no compares tamaños económicos entre operaciones.",
+ "El código P <b>no certifica</b> una compra discrecional en mercado abierto; puede responder a planes u otros mecanismos. Por eso se habla de <i>candidatos</i>, no de compras confirmadas.",
+ "Cobertura: <b>349 de 5.061 pertenencias (6,90%)</b>, correspondientes a 200 emisores. Que un valor no tenga candidato <b>no significa cero operaciones</b> de insiders: significa que no hay candidato seleccionado o no hay cobertura.",
+ "Sin cobertura independiente de Canadá, Australia o Europa: es un laboratorio SEC (EE. UU.).",
+ "Periodo: trimestres <b>2023Q1–2026Q3</b>, con cierre el <b>30 de septiembre de 2026</b>. No es información reciente en sentido operativo."]],
+ ["h","Niveles de candidato"],
+ ["t","Dos niveles según la operación declarada",["Nivel","Significado"],[
+  ["Candidato directo","Adquisición declarada directamente, cuya naturaleza exacta todavía no está verificada"],
+  ["Referencia a mercado — revisar","Operación cuya documentación contiene una referencia al mercado abierto, pendiente de revisión"]]],
+ ["h","Las cuatro vistas"],
+ ["ol",["<b>Scanner:</b> lista de candidatos con filtros por universo y antigüedad.",
+ "<b>Grupos de 30 días:</b> agrupaciones de operaciones cercanas en el tiempo, contando <b>declarantes y expedientes distintos</b> (varios insiders comprando a la vez no es lo mismo que uno comprando varias veces).",
+ "<b>Divergencia estructural:</b> candidatos en valores cuya estructura actual es débil, o al revés. Exige elegir un universo concreto y usa el contexto técnico <b>actual, provisional</b> — no el que había cuando se operó.",
+ "<b>Cruce con cortos:</b> candidatos donde además hay cortos declarados, solo cuando hay datos de cortos <b>FINRA</b> para ese valor. También con universo concreto, contexto actual provisional y antigüedad por defecto de <b>180 días</b>."]],
+ ["warn","El contexto no es contemporáneo",["En las vistas de divergencia y cruce, la estructura que ves es la de <b>hoy</b>, no la del día de la operación del insider, que puede ser de hace meses. Sirve para preguntar «¿sigue débil este valor donde un insider compró?», no para reconstruir lo que el insider veía."]]]},
+
+{id:"investigacion",t:"Investigación",s:"Estudios históricos y análisis de eventos",
+ b:[["p","En la copia pública, el área de Investigación contiene dos cosas: el <b>Informe automático</b> y la <b>Watchlist</b> (capítulo 14). No incluye biblioteca de estudios históricos ni informes integrales precalculados por universo; si los ves mencionados en la web, son publicaciones separadas, no pantallas del terminal."],
+ ["h","Informe automático"],
+ ["p","Genera un resumen de la foto actual: estado de los universos, retornos medios, estructura (amplitud y firmado), radar de 4 semanas, rotación frente a MSCI ACWI, cobertura de datos y notas de metodología. <b>Regenerarlo no descarga datos nuevos</b>: trabaja sobre la misma foto exportada. Para una foto nueva, descarga el terminal actualizado desde GitHub."],
+ ["h","Análisis de eventos: solo dos piezas"],
+ ["ul",["El <b>estudio de recuperación</b> del Laboratorio de cortos (herramienta 5): retornos en las semanas siguientes a episodios de corrección con reparación, con su N y supresión de muestras muy pequeñas. Es un estudio histórico <b>descriptivo</b>: no es un backtest operable ni predictivo.",
+ "La <b>respuesta histórica por régimen</b> macro: cómo se comportaron los universos <i>en las mismas semanas</i> de cada régimen. Es contemporánea, <b>no mide retornos posteriores</b> al régimen, así que no es una regla de posicionamiento."]],
+ ["note","Cómo citar el terminal",["Si compartes una captura o una cifra, cita la fecha de la foto y el universo: «amplitud 62% (160 valores válidos), foto 25-dic-2026». Una cifra sin fecha ni denominador no se puede verificar ni comparar."]]]},
+
+{id:"watchlist",t:"Watchlist",s:"Creación y gestión de listas de seguimiento",
+ b:[["p","La Watchlist es <b>tu</b> lista de seguimiento dentro del terminal público. Se crea y se gestiona en tu navegador:"],
+ ["ul",["<b>Añadir:</b> desde las listas de ranking o desde la ficha del valor. La búsqueda de alta es por <b>cotización + universo exactos</b>: eliges la plaza y el universo en el que quieres seguirlo.",
+ "<b>Nota personal</b> de hasta <b>240 caracteres</b> por valor; máximo <b>500</b> valores en la lista.",
+ "<b>Editar la nota o eliminar</b> un valor, con confirmación al eliminar.",
+ "La tabla muestra para cada valor su estructura técnica y, cuando están disponibles, sus datos de cortos."]],
+ ["h","Dónde se guarda (y dónde no)"],
+ ["p","La lista se guarda <b>solo en el almacenamiento local (localStorage) de tu navegador</b>. No va dentro del archivo HTML, no se envía a ningún servidor y no se sincroniza entre dispositivos. Tampoco hay exportación, importación ni alertas de la Watchlist."],
+ ["ul",["Usar el <b>mismo navegador y la misma ruta</b> del archivo ayuda a conservarla entre fotos semanales, pero <b>no está garantizado</b>: limpiar datos del navegador, cambiar de carpeta o de navegador puede borrarla.",
+ "La misma cotización <b>no puede seguirse en dos universos a la vez</b>: elige el universo que mejor represente tu tesis y sigue ahí su ranking y su fuerza relativa."]],
+ ["ex","Uso recomendado",["Anota en la nota el motivo y el nivel que cambiaría tu lectura: «Reparación temprana; si la participación del volumen se gira en contra, dejo de seguirla». La Watchlist rinde como diario de decisiones, no como colección de tickers."]]]},
+
+{id:"glosario",t:"Glosario",s:"Definiciones, fórmulas y ejemplos",
+ b:[["t","Términos del terminal",["Término","Definición y fórmula","Ejemplo"],[
+  ["<b>MA200</b>","Media móvil de 200 sesiones; referencia de tendencia de fondo.","Precio 110, MA200 100 → distancia +10%."],
+  ["<b>Distancia MA200</b>","(cierre ÷ MA200 − 1) × 100. Positiva sobre la media.","−25% = cotiza un 25% bajo su media."],
+  ["<b>Amplitud</b>","% de valores válidos sobre su MA200.","80 de 160 válidos → 50%."],
+  ["<b>Volumen firmado (valor)</b>","Indicador individual (−100% a +100%) de cómo se reparte el volumen reciente según la dirección del precio. No es flujo neto ni compras netas.","+40%: el volumen acompaña sobre todo a las subidas."],
+  ["<b>Firmado positivo (universo)</b>","% de valores válidos cuyo indicador individual es positivo. Participación, no flujo.","70% = 7 de cada 10 valores a favor."],
+  ["<b>RS 1W / 4W</b>","Retorno relativo frente a la referencia del terminal.","RS4W +6%: supera a la referencia en 4S."],
+  ["<b>DD 52W</b>","(cierre ÷ máximo cierre 52S − 1) × 100.","−50%: a mitad de su mejor cierre anual."],
+  ["<b>Volumen relativo</b>","Actividad reciente frente a la habitual, en múltiplos (×).","2× = doble actividad de lo habitual."],
+  ["<b>Ranking semanal</b>","Puesto por retorno de 1 semana en el universo.","1º = el que más subió esta semana."],
+  ["<b>Ranking global</b>","Fortaleza relativa compuesta en varios horizontes; puesto menor = liderazgo más consistente.","Un 3º global lidera con más consistencia que un 40º."],
+  ["<b>Retorno medio</b>","Media simple de retornos semanales; no es un índice.","+10,+2,−1,−3 → media +2%."],
+  ["<b>DTC</b>","Acciones en corto ÷ volumen medio diario.","2M ÷ 0,4M = 5 días."],
+  ["<b>Δ (puntos porcentuales)</b>","Cambio de un porcentaje, en puntos, no en %.","Amplitud 40%→52%: Δ +12 pp."],
+  ["<b>Pertenencia</b>","Un valor dentro de un universo; un valor puede tener varias.","3 universos = 3 pertenencias."],
+  ["<b>—</b>","Dato ausente. Nunca significa cero.","Sin histórico → ranking global —."]]],
+ ["p","Este glosario recoge definiciones y las fórmulas convencionales (MA200, amplitud, drawdown, retorno medio, DTC). Los indicadores propios del terminal se definen por su significado e interpretación, sin detallar su construcción interna. Donde la interfaz no especifica un detalle —tipo de media móvil, ajustes de precios o la referencia exacta de la RS— este manual lo dice expresamente en el capítulo correspondiente en lugar de inventarlo."],
+ ["h","Fechas, cobertura y limitaciones (cierre)"],
+ ["t","Resumen de la foto documentada",["Bloque","Fecha / cobertura"],[
+  ["Técnico","Semana cerrada el 25-dic-2026 · 19 universos con solapes"],
+  ["Cortos","FINRA/CIRO 15-dic-2026 · ASIC 18-dic-2026 · % corto solo ASIC"],
+  ["COT / BCE","Informe COT 21-dic-2026 · BCE 24-dic-2026, 9 pares base EUR"],
+  ["Macro Lab","Captura 27-dic-2026 · series hasta 16/22/24-dic según serie"],
+  ["Insiders","SEC Form 4 código P · 2023Q1–2026Q3 · cierre 30-sep-2026 · 349/5.061 pertenencias"]]],
+ ["ul",["Foto de solo lectura, sin tiempo real; descargar una copia nueva no actualiza la antigua.",
+ "Sin recomendaciones, sin fundamentales completos, sin cartera ni calendario, sin exportación CSV/XLSX prometida.",
+ "Lo no reportado es desconocido, no cero; los denominadores mandan.",
+ "Correlaciones y estudios de eventos describen el pasado de la cesta actual; no predicen ni constituyen backtests operables.",
+ "La Watchlist vive solo en tu navegador."]],
+ ["note","La regla de oro",["Amplitud y volumen firmado, juntos, con su fecha y su denominador, y diciendo qué nivel cambiaría la lectura. Si una conclusión no puede expresarse así, probablemente el terminal no la sostiene."]]]}
+];
+var EN=[
+{id:"intro",t:"Introduction",s:"Purpose of the terminal and methodology",
+ b:[["p","The Structural Alpha Terminal is a tool for <b>reading market structure</b>. Instead of watching an index or a single stock, it observes how many stocks take part in a move and with what volume. The question it answers is not “what should I buy?” but “what state is this market in, and which stocks lead or drag it?”."],
+ ["p","It is a single HTML file that opens in your browser. It holds a <b>read-only exported snapshot</b>: no real-time quotes, no connection to any database, and none of your data is sent to a server. When a new snapshot is published on GitHub you download the file again; the old copy does not update itself."],
+ ["h","The methodology in two numbers"],
+ ["p","Every reading rests on two percentages that must always be looked at together:"],
+ ["ul",["<b>Breadth:</b> the percentage of stocks in the universe trading above their 200-day moving average (MA200). It measures <i>participation in the trend</i>.",
+ "<b>Positive signed volume:</b> the percentage of stocks whose individual signed-volume indicator is positive. It measures <i>volume participation according to price direction</i>, not real money entering or leaving."]],
+ ["p","Together, those two figures place each universe in one of four structural states (chapter 5), under the same criterion for every universe and every week. There are no percentiles or moving references: both magnitudes are always read on the same scale."],
+ ["note","How to read any screen",["First the universe state, then the ranking, finally the stock card. And for any figure, three questions: what date is it from, what denominator is it computed on, and what level would change the reading?"]],
+ ["h","Dates in this edition"],
+ ["p","Each data block has its own cut-off date. Mixing them without looking is the most common mistake:"],
+ ["t","Cut-off dates by block",["Block","Snapshot date"],[
+  ["Technical data (prices, rankings, breadth)","Technical week closed 25 December 2026"],
+  ["FINRA (US) and CIRO (Canada) short interest","Report dated 15 December 2026"],
+  ["ASIC (Australia) short interest","18 December 2026"],
+  ["COT positions (CFTC)","Report dated 21 December 2026"],
+  ["ECB exchange rates","24 December 2026"],
+  ["Macro Lab","Captured 27 December 2026; series through 16, 22 or 24 December depending on the series"],
+  ["SEC insiders (Form 4)","Quarters 2023Q1–2026Q3; closed 30 September 2026"]]],
+ ["warn","What the terminal is not",["It gives no investment recommendations, does not value companies on fundamentals, places no orders and makes no forecasts. It describes structure and participation. Any decision is the reader's, based on their own analysis."]],
+ ["p","The terminal works best on a large screen: tables are wide and harder to read on a phone. Compatibility with any specific browser is not certified; use an up-to-date version. No fixed publication schedule for new snapshots is promised either."]]},
+
+{id:"nav",t:"Navigation",s:"Menus, search, themes and shortcuts",
+ b:[["p","Navigation is organized into three areas. Everything else —search, language, theme— stays visible at the top."],
+ ["t","The terminal's three areas",["Area","Screens"],[
+  ["<b>Markets</b>","Markets · Universes and rankings · Macro · COT and FX · Macro Lab · Compare universes · Relative rotation"],
+  ["<b>Signals</b>","Structural radar · Structure map · Divergence scanner · Short interest · Insider lab · Alerts"],
+  ["<b>Research</b>","Automatic report · Watchlist"]]],
+ ["h","Global search"],
+ ["p","Type at least <b>2 characters</b> of a ticker or name. Results are shown per <b>stock × universe</b>: if a company belongs to three universes it appears three times, because its ranking and relative strength depend on the universe you view it in."],
+ ["p","Opening a result takes you to the <b>stock card</b>: its structure within that universe (rankings, MA200 distance, drawdown, signed volume, relative strength) and a weekly price-versus-MA200 chart with the <b>last 52 weekly closes</b>."],
+ ["h","Language and themes"],
+ ["ul",["The terminal starts in <b>English</b>; the ES/EN selector translates the whole interface.",
+ "There are <b>five color themes</b>; the initial one is <b>Violet and cyan</b>.",
+ "It is not established that your chosen language or theme is remembered on reload: you may need to select them again."]],
+ ["h","Keyboard shortcuts"],
+ ["t","Available shortcuts",["Key","Destination"],[
+  ["<span class='kbd'>1</span>","Markets"],["<span class='kbd'>2</span>","Universes and rankings"],
+  ["<span class='kbd'>3</span>","Macro · COT and FX"],["<span class='kbd'>4</span>","Compare universes"],
+  ["<span class='kbd'>5</span>","Structural radar"],["<span class='kbd'>6</span>","Short interest"],
+  ["<span class='kbd'>7</span>","Short interest lab"],["<span class='kbd'>8</span>","Macro Lab"],
+  ["<span class='kbd'>9</span>","Alerts"],["<span class='kbd'>b</span>","Insider lab"],
+  ["<span class='kbd'>g</span>","Structure map"],["<span class='kbd'>t</span>","Relative rotation"],
+  ["<span class='kbd'>d</span>","Divergence scanner"],["<span class='kbd'>a</span>","Automatic report"],
+  ["<span class='kbd'>/</span>","Search"],["<span class='kbd'>?</span>","Shortcut help"],
+  ["<span class='kbd'>Esc</span>","Close dialog / leave field"]]],
+ ["p","The Watchlist has no shortcut: enter it from the Research area."],
+ ["h","Tables and symbols"],
+ ["ul",["Table columns are <b>sortable</b>: click a header to sort; click again to reverse.",
+ "A dash <b>—</b> means <b>missing data</b>, never zero. A stock without enough history has no global ranking, and that is neither good nor bad: it is unknown.",
+ "Universe percentages always carry their <b>denominator</b> (stocks with valid data). If a universe has 172 stocks but only 160 have a valid MA200, breadth is computed over 160."]]]},
+
+{id:"mercados",t:"Markets",s:"The 19 analysis universes",
+ b:[["p","The terminal analyses <b>19 universes</b>: sets of stocks grouped by index, sector or theme. These are their exact on-screen names:"],
+ ["u"],
+ ["h","Three things to know about universes"],
+ ["ol",["<b>They overlap.</b> The same company can sit in several universes at once (a silver miner, for example, may appear in SIL-SILJ, GLOBAL MINING TOP 50 and MSCI ACWI). Totals across universes therefore cannot be added up: you would count the same stock twice.",
+ "<b>Membership changes.</b> Universes reflect membership at snapshot time; indexes add and remove stocks and thematic lists are revised. The weekly history links today's members backwards, so it is not the exact historical membership of each past week.",
+ "<b>Size matters when reading.</b> In a 50-stock universe one stock moves breadth by 2 points; in a 1,700-stock universe it barely registers. Compare states and trajectories, not decimals."]],
+ ["h","The mean return is not an index"],
+ ["p","When the terminal shows a universe's “mean return”, it is the <b>simple average of its stocks' weekly returns</b>: every stock weighs the same, giant or tiny. It is not an investable index, is not capitalization-weighted, and will not match the sector's reference ETF or index. It compares the internal temperature across universes; it does not measure what you would have earned."],
+ ["ex","Example",["If a 4-stock universe moves +10%, +2%, −1% and −3% in a week, its mean return is +2%. A cap-weighted index could have fallen if the heaviest stock was the one that dropped. Both figures are “correct”: they measure different things."]],
+ ["p","The Markets screen summarizes all 19 universes with their state (chapter 5), breadth, signed volume and mean return. It is the recommended starting point each week: the full map first, then the detail."]]},
+
+{id:"rankings",t:"Rankings",s:"Weekly and global rankings",
+ b:[["p","Each universe ranks its stocks two ways. Understanding the difference avoids the classic mistake of chasing this week's biggest riser believing it is the strongest stock."],
+ ["t","The two rankings",["","Weekly ranking","Global ranking"],[
+  ["What it orders","Last week's return, highest first","Composite relative strength across several horizons"],
+  ["Horizons","1 week","Several horizons, short to long"],
+  ["How to read it","Direct rank by weekly return","Combines strength across those horizons; a lower rank means greater consistency"],
+  ["What it rewards","Immediate momentum","Consistency across all horizons"]]],
+ ["warn","“Global” does not mean across universes",["The global ranking is global <i>in time</i>, not in space: it is computed <b>within each universe</b>. A global No. 1 in JUNIOR COPPER and a global No. 1 in SP500 are not comparable; each leads its own set."]],
+ ["p","The global ranking combines a stock's relative strength across different time horizons, from short to long term. It rewards consistency: a stock that stays strong across several horizons ranks better than one that stands out in only one. This manual does not detail the periods, weights or calculation procedure; to use it, it is enough to know that a lower rank means more consistent leadership within the universe."],
+ ["p","If the available history is insufficient, the global ranking shows <b>—</b> (unavailable); it is not estimated. A recent IPO can lead the weekly ranking and have no global rank."],
+ ["h","Ranking table columns"],
+ ["t","What each column means",["Column","Reading"],[
+  ["Weekly / global rank","Ranks described above"],
+  ["Ticker and company","Listing symbol on its exchange and name"],
+  ["Close","Latest close in the snapshot, in the listing currency"],
+  ["1W · 4W · 3M","Return over 1 week, 4 weeks and 3 months"],
+  ["MA200 distance","% the price sits above (+) or below (−) its MA200"],
+  ["DD 52W","Drawdown: % below the highest 52-week close"],
+  ["Signed volume","Individual indicator of volume participation according to price direction, in % (chapter 5)"],
+  ["RS 1W · RS 4W","Relative strength versus the terminal's reference"],
+  ["Relative volume","Recent volume versus its usual average (×)"]]],
+ ["ex","Reading example",["A stock ranked 8th weekly and 1st globally had a good week without being the best, but leads across all horizons: consistent leadership. A stock 1st weekly and 90th globally has exploded this week from far below: it may be the start of something or a technical bounce; the ranking alone cannot tell."]],
+ ["p","Sort the table by any column to change the question: by DD 52W you see who is most damaged; by MA200 distance, who is most stretched or most sunk; by signed volume, where volume participation most —or least— accompanies the price direction."]]},
+
+{id:"indicadores",t:"Indicators",s:"MA200, breadth, signed volume, relative strength and drawdown",
+ b:[["h","MA200 and MA200 distance"],
+ ["p","The MA200 is the 200-day moving average: the terminal's long-term trend reference. <b>Distance</b> expresses where price sits relative to it."],
+ ["f","MA200 distance (%) = (close ÷ MA200 − 1) × 100"],
+ ["p","Positive: the stock trades above its average (favorable underlying trend). Negative: below it. Magnitude matters as much as sign: +3% is “just crossed”; +80% is “very stretched”, with a long way back to the average if it corrects. The terminal does not state on screen whether the average is simple or exponential, nor what price adjustments apply; do not assume a specific type when replicating figures elsewhere."],
+ ["h","Breadth"],
+ ["f","Breadth (%) = stocks above their MA200 ÷ stocks with a valid MA200 × 100"],
+ ["p","The denominator is stocks <b>with valid data</b>, not the universe total. Breadth of 62% says: of every 100 measurable stocks, 62 are in an underlying uptrend."],
+ ["h","Signed volume"],
+ ["p","A stock's <b>signed volume</b> is an individual indicator that summarizes, as a percentage between −100% and +100%, how its recent volume is distributed according to price direction: positive when volume predominantly accompanies up sessions; negative when it accompanies down sessions; near zero when participation is balanced."],
+ ["p","It measures <i>participation</i>, not flows: it does not represent money entering or leaving the stock, net buying, or confirmed accumulation. Every trade has a buyer and a seller; the indicator only describes which kind of sessions the volume concentrated in."],
+ ["p","A universe's <b>positive signed volume</b> is something different: the percentage of stocks with valid data whose individual indicator is positive. It is a breadth magnitude —how many stocks participate— not aggregate volume or net flow."],
+ ["p","The two magnitudes are read together but do not replace each other: the individual indicator describes one stock; the universe percentage describes how widespread that participation is among its stocks."],
+ ["warn","The terminal's most important confusion",["Positive signed volume of 70% in a universe means 7 of 10 measurable stocks have a positive individual indicator, even if the universe's total volume fell. And a stock at +40% has not received “net inflows” of 40%: its recent volume concentrated in up sessions."]],
+ ["h","Relative strength (RS)"],
+ ["p","RS compares the stock's return with the terminal's reference over the same horizon (RS 1W, RS 4W). Positive: the stock is doing better than the reference; negative: worse. The interface does not identify that reference on screen, so this manual does not name it: interpret the sign and its evolution, not the absolute level against a specific index."],
+ ["h","52-week drawdown (DD 52W)"],
+ ["f","DD 52W (%) = (close ÷ highest 52-week close − 1) × 100"],
+ ["p","It is measured against the <b>highest close</b>, not the intraday high. 0% means at highs; −50% means trading at half its best close of the year. It measures accumulated damage, not cheapness: a −70% stock can keep falling."],
+ ["h","Relative volume"],
+ ["p","Relative volume compares a stock's recent activity with its usual level, expressed as a multiple (×): 1× is normal; 2× is twice the usual activity; 0.5× is half."],
+ ["p","Read it with price: a rise on 3× volume has more participation behind it than the same rise on 0.6×, and a fall on high relative volume shows more participation in the move than the same fall on thin volume. On its own it does not say whether the move will continue."],
+ ["h","The four market states"],
+ ["p","Combining breadth and positive signed volume, each universe is described by one of four structural states. States summarize the situation; they are not buy or sell signals, and must always be read alongside both magnitudes and their evolution:"],
+ ["t","The four structural states",["State","What it describes"],[
+  ["<span class='pill good'>Confirmed uptrend</span>","Most stocks trade above their MA200 and volume participation accompanies them: trend and participation aligned in favor."],
+  ["<span class='pill mid'>Early repair</span>","Few stocks have reclaimed their MA200, but volume participation already accompanies a good part of the universe: a possible bottom under construction, not yet confirmed by trend."],
+  ["<span class='pill bad'>Deterioration</span>","Volume participation has turned adverse, even if breadth still looks healthy: the structure is weakening from within."],
+  ["<span class='pill warnp'>No clear signal</span>","Breadth and participation do not point the same way clearly enough: the universe is in transition or in balance."]]],
+ ["ex","Reading example",["A universe with low breadth —few stocks above their MA200— but positive signed volume in 6 of 10 stocks fits <b>Early repair</b>: participation improves before trend does. If over time breadth recovers while participation holds, the reading would become a <b>Confirmed uptrend</b>; if participation instead turns adverse, it would become <b>Deterioration</b> even if breadth had barely moved. When citing a state, always give both magnitudes, their date and their denominator."]],
+ ["p","Early repair is the most delicate state to interpret: it describes favorable volume participation in a still-damaged market. It may be a cycle low or a bounce inside a larger decline; the state describes, it does not resolve."]]},
+
+{id:"momentum",t:"Momentum and volume",s:"Customizable filters",
+ b:[["p","Inside the ranking table, the <b>Momentum + Volume</b> filter highlights stocks that simultaneously meet the conditions you define. It is not a score or a new ranking: it is a screening highlight."],
+ ["t","Default conditions",["Condition","Initial threshold"],[
+  ["3M return","&gt; 0%"],["4W return","&gt; 0%"],
+  ["Relative volume","&gt; 1×"],["Signed volume","&gt; 0%"]]],
+ ["ul",["All four conditions are <b>editable</b> and always compared with “greater than” (&gt;). Raise thresholds to demand more; lower one to loosen the screen.",
+ "Only <b>ticked</b> conditions count: untick one to ignore it without losing its threshold.",
+ "The activation button switches all four on and <b>sorts the table by 4W return, descending</b>.",
+ "<b>Clear</b> deactivates the filter while keeping your thresholds; <b>Reset</b> restores 0 / 0 / 1 / 0."]],
+ ["ex","Example",["With default thresholds, a stock with 3M +18%, 4W +6%, relative volume 1.4× and signed volume +22% is highlighted: rising over two horizons, on above-average volume, with positive signed volume. Demand relative volume &gt; 2× and that same stock drops out: the filter answers to your requirement, not to a market truth."]],
+ ["warn","No composite score",["The terminal does not combine the conditions into a “score”. A stock that barely meets all four and one that clears them by a mile are highlighted identically. How far each sits from its thresholds is for you to judge from the columns."]],
+ ["p","Use it as a funnel: first the universe state, then the filter to keep stocks with momentum and participation, and finally the individual card plus short-interest and insider context before any conclusion."]]},
+
+{id:"mapa",t:"Structural map",s:"Market states and evolution",
+ b:[["p","The <b>Structure map</b> plots each universe as a point: <b>breadth</b> horizontally, <b>positive signed volume</b> vertically. The 50% lines on both axes divide the plane into four quadrants:"],
+ ["t","Map quadrants (50 / 50 lines)",["Quadrant","Position","Reading"],[
+  ["<b>Strength</b>","Breadth ≥ 50% and signed volume ≥ 50%","Trend and participation favorable"],
+  ["<b>Possible distribution</b>","Breadth ≥ 50% and signed volume &lt; 50%","Prices still high, volume participation adverse"],
+  ["<b>Possible accumulation</b>","Breadth &lt; 50% and signed volume ≥ 50%","Prices damaged, volume participation favorable"],
+  ["<b>Weakness</b>","Breadth &lt; 50% and signed volume &lt; 50%","Trend and participation adverse"]]],
+ ["warn","Quadrant and state are not the same",["The map lines split the plane at the halfway point of each magnitude, while the structural state (chapter 5) assesses the full combination of breadth and participation. A universe can sit in the Strength quadrant and still be “No clear signal” as a state. Two different readings: the map orients, the state summarizes."]],
+ ["p","Each point can show its <b>4-, 8- or 12-week trajectory</b>: where a universe comes from matters as much as where it is. A point in Possible accumulation rising vertically out of Weakness tells a different story from one falling out of Strength. Color reflects the 4-week change in breadth (Δ in percentage points)."],
+ ["h","Structural radar"],
+ ["p","The Radar orders universes by their <b>evolution</b> over 4, 8 or 12 weeks: changes in breadth and signed volume in percentage points, and composite relative return versus MSCI ACWI computed from each universe's weekly means. Its labels are descriptive —what is repairing, what is deteriorating— not buy or sell signals."],
+ ["h","Compare universes"],
+ ["p","You can overlay up to <b>8 universes</b> to compare breadth, signed volume and mean return over time. Remember universes overlap: comparing GDX-GDXJ with GLOBAL MINING TOP 50 compares two snapshots with many repeated stocks, not two independent worlds."],
+ ["h","Relative rotation"],
+ ["p","Relative rotation places each universe by its strength versus the reference over 12 weeks and its 4-week change (Δ4W), in four quadrants: <b>Leading, Weakening, Improving and Lagging</b>. It is the terminal's own model, inspired by the rotation idea but <b>not the commercial RRG chart</b> and not using its formulas. Read it as a relative-momentum map, not a signal."]]},
+
+{id:"alertas",t:"Alerts",s:"MA200 crosses and ranking changes",
+ b:[["p","Alerts summarize <b>what changed</b> versus the previous week. They are not real-time warnings or notifications: they are a list of changes inside the weekly snapshot."],
+ ["t","Alert types",["Alert","What it detects"],[
+  ["Reading changes","Universes whose state (chapter 5) differs from last week"],
+  ["MA200 crosses","Stocks that crossed their MA200 up or down"],
+  ["Universe divergences","Precomputed divergences between price and participation"],
+  ["Ranking jumps","Largest rises and falls in the weekly ranking"],
+  ["52-week highs","Stocks at or near their highs"]]],
+ ["warn","Totals count stock × universe",["The same stock in three universes can generate three alerts. Totals are <b>memberships</b>, not unique companies. Before concluding “there are 200 bullish crosses”, check how many distinct companies sit behind them."]],
+ ["h","Divergence scanner"],
+ ["p","The scanner looks for stocks where price and signed volume tell opposite stories over the horizon shown on screen:"],
+ ["p","<b>Bullish divergence:</b> price has fallen clearly, but the stock's signed volume is positive: volume participation does not accompany the fall. <b>Bearish divergence:</b> price has risen clearly, but signed volume is negative: the rise lacks participation support."],
+ ["ul",["The thresholds that define “clearly” are visible and editable on the screen itself: raise them to demand more extreme divergences; lower them to see more candidates.",
+ "Optional filters: require a position versus the MA200 and relative strength aligned with the divergence.",
+ "It is an <b>exploratory screen</b>: not a classic oscillator divergence (RSI/MACD), not a statistically validated signal, and a bullish divergence does not confirm accumulation. It finds candidates to look at, not conclusions."]],
+ ["ex","Example",["A stock that falls clearly over the scanner horizon but keeps signed volume positive appears as a bullish divergence: price falls, but volume participation does not accompany the fall. It may anticipate a bottom… or bounce-day volume may simply outweigh while the decline continues. The scanner opens the question; the card and context answer it."]]]},
+{id:"macro",t:"Macro Lab",s:"Liquidity, real yields and macroeconomic regimes",
+ b:[["h","First: Macro · COT and FX"],
+ ["p","The Macro · COT and FX screen holds two blocks. <b>COT</b> shows futures positioning from the CFTC Legacy report for GOLD, SILVER, COPPER, CRUDE OIL, EURO FX and USD INDEX: commercial and non-commercial net positions. The date is the <b>report</b> date (position cut-off), not the publication date, which comes days later; in this export price is not overlaid."],
+ ["p","<b>ECB exchange rates</b> are 9 euro-based pairs, expressed in currency units per euro. They are official reference rates, <b>not tradable quotes</b>: context, not execution."],
+ ["h","Macro Lab: estimated net liquidity"],
+ ["f","Estimated net liquidity = Federal Reserve assets − Treasury account (TGA) − reverse repo"],
+ ["ul",["It is computed only on <b>Wednesdays where all three series coincide</b>; gaps are not interpolated.",
+ "<b>Bank reserves are not subtracted</b>: they are part of what liquidity feeds, not a drain in this definition.",
+ "It estimates system liquidity, <b>not flows into markets</b>: a rise does not mean that money buys equities or metals."]],
+ ["p","The lab includes Fed/FRED series: nominal and real yields, the <b>10-year − 2-year</b> curve and implied inflation compensation."],
+ ["f","10Y inflation compensation = 10Y nominal yield − 10Y real yield"],
+ ["p","That difference includes risk and liquidity premia, so it is not a pure inflation forecast. You can view the general panel, each series alone, compare it with a universe's structure, and check <b>contemporaneous Pearson correlations</b> (same period, no leads or lags)."],
+ ["h","Macroeconomic regimes"],
+ ["p","The regime combines the 4-week change in liquidity (in %) and in the real yield (in percentage points):"],
+ ["t","Regimes by Δ4W in liquidity and real yield",["Regime","Liquidity","Real yield"],[
+  ["<b>Expansion</b>","Rises ↑","Falls ↓"],
+  ["<b>Expansion with tension</b>","Rises ↑","Rises ↑"],
+  ["<b>Contraction with relief</b>","Falls ↓","Falls ↓"],
+  ["<b>Contraction</b>","Falls ↓","Rises ↑"],
+  ["<b>Neutral / mixed</b>","Inside the editable bands","Inside the editable bands"]]],
+ ["ul",["Neutrality bands are <b>editable</b>: wider bands put more weeks in Neutral/mixed.",
+ "If an observation is missing, that week is <b>not classified</b>; it is not filled in.",
+ "The sensitivity matrix shows historical correlations between series and universes. Correlation is not causation, prediction, or a strategy backtest.",
+ "Dates are <b>observation</b> dates, not publication dates, and macro series get revised: today's figure may differ from what was known at the time (vintages)."]],
+ ["ex","Example",["If over 4 weeks net liquidity rises +1.2% and the real yield falls 0.15 points, the regime is Expansion. That describes the macro backdrop; it does not say a given universe will rise, or when."]]]},
+
+{id:"cortos",t:"Short interest",s:"FINRA, CIRO, ASIC and Days to Cover",
+ b:[["p","Short interest is shares sold short and not yet bought back, per each market's official reports: <b>FINRA</b> in the US, <b>CIRO</b> in Canada and <b>ASIC</b> in Australia. It is a snapshot of declared positions on a date, <b>not daily short-sale volume</b>."],
+ ["h","Coverage: unreported means unknown"],
+ ["p","The screen distinguishes <b>total</b> and <b>eligible</b> coverage, always with denominators. A stock that is “not reported” or “outside coverage” means <b>unknown, never zero</b>: it may not list on a reporting market, or may fall below a publication threshold. In this snapshot, only <b>ASIC</b> also provides the declared short percentage; FINRA and CIRO give shares."],
+ ["h","≈4-week change and aligned price"],
+ ["ul",["The change in shorts compares against the observation on or before <b>report − 28 days</b>; the real interval between the two dates is shown, because it is not always exactly 28 days.",
+ "There is no adjustment for corporate actions: a split can inflate the short share count without anyone selling more.",
+ "The “aligned” price uses weekly closes near the short-report dates, so price and shorts are compared over coherent windows."]],
+ ["h","Days to Cover (DTC)"],
+ ["f","DTC = shares short ÷ average daily volume"],
+ ["ul",["<b>FINRA's DTC is the official</b> figure published by FINRA.",
+ "<b>CIRO and ASIC DTC is estimated</b> by the terminal: shares short divided by recent average daily volume up to the report date.",
+ "DTC is not the real time shorts would take to close, nor the probability of a <i>short squeeze</i>: volume changes, and not all volume can go to buy-backs. It measures <b>potential tension</b>, not a forecast."]],
+ ["ex","Example",["2 million shares short with average volume of 400,000 a day gives a DTC of 5 days. If volume doubles on news, the “real” DTC halves without a single short share changing. That is why DTC is read alongside relative volume and structure, never alone."]],
+ ["p","Dual-listed companies are handled <b>per listing</b>: shorts declared in Toronto and in New York are separate snapshots of different markets. Clicking a row with data shows its <b>52-week individual history</b> of short interest."]]},
+
+{id:"labcortos",t:"Short interest lab",s:"Its five tools explained",
+ b:[["p","The Short interest lab crosses declared shorts with technical structure. It has five tools; none produces a single score or a recommendation."],
+ ["h","1 · Covering-pressure map"],
+ ["p","A scatter with <b>MA200 distance</b> horizontally and <b>DTC</b> vertically. Color shows the sign of signed volume, a ring marks shorts rising over ≈4 weeks, and point size grows with the absolute change in shorts. The default DTC threshold is <b>5 days</b> (editable: 3, 5, 10, 15…). The interesting corner is top-right: stocks above their average with heavy shorts outstanding; top-left —sunk stocks with heavy shorts— is a different kind of tension."],
+ ["h","2 · Price / shorts divergence radar"],
+ ["p","Classifies each stock by the combination of price and shorts over the aligned window: price up or down × shorts up or down, plus a <b>no-change</b> category. Price rising with shorts rising may be skepticism or hedging of long positions; being <i>compatible</i> with hedging <b>does not prove</b> that it is hedging."],
+ ["h","3 · Bearish pressure by universe"],
+ ["p","For each universe: what percentage of stocks exceed the DTC threshold, have rising shorts, or show the structural overlap the screen defines, with their technical data available (rising shorts not required). Everything with <b>numerators and denominators</b>, and a 52-week evolution built from <b>current membership linked</b> backwards: a reading of today's basket in the past, <b>not a point-in-time backtest</b> of the basket as it was. Selecting a source (FINRA/CIRO/ASIC) restricts the metrics, not the universe size."],
+ ["h","4 · Emerging leaders"],
+ ["p","Looks for stocks that do not lead their universe yet but are improving on several fronts at once, with short positions outstanding that could add tension if the improvement continues."],
+ ["p","It considers, jointly, the recent evolution of the global ranking, signed volume, relative strength, position and trajectory versus the MA200, and the short-interest situation —DTC level and how positions are evolving—. Parameters visible on screen, such as the ranking band considered “not yet leading”, the maximum MA200 distance or the DTC threshold, can be adjusted; the rest of the selection is internal."],
+ ["p","There is no score and no order of merit: a stock appears or it does not. Appearing means “repair under way with shorts outstanding, worth studying”, not that it will lead or that it is a buy. Not appearing rules nothing out either: it may fall short on a single front."],
+ ["h","5 · Recovery after corrections"],
+ ["p","Studies heavily damaged stocks —at the drawdown level you select on screen— showing signs of technical repair in volume participation, relative strength and trajectory versus the MA200. It is a tool for watching possible bottoms in damaged stocks, not a “bargain” list: a deep drawdown describes damage, not cheapness."],
+ ["p","It includes a <b>descriptive historical event study</b>: what happened in the weeks after past correction-with-repair episodes (median, mean, percentage of positive cases and percentage that reclaimed the MA200), always with its event <b>N</b> and suppressing results based on very few cases. It describes what happened in selected episodes from today's basket; it is not a backtest of a tradable strategy or a prediction of what will happen. That study does not use historical shorts, because historical publication dates are unverified."],
+ ["warn","How to use the lab",["The five tools answer different questions: tension (1), price/shorts disagreement (2), pressure by sector (3), early repair (4) and historical behavior after falls (5). If several point at the same stock, you have a candidate for deeper study —fundamentals, news, liquidity— not a conclusion."]]]},
+
+{id:"insiders",t:"Insider lab",s:"Declared purchases and limitations",
+ b:[["p","The Insider lab collects <b>priority purchase candidates</b> declared on <b>SEC Form 4</b> with transaction code <b>P</b> selected under a conservative criterion. Only that. Read the limitations before the lists:"],
+ ["ul",["<b>Purchase candidates only.</b> Sales are not included, so there are no “net purchases” and no buyer/seller balance.",
+ "<b>No amounts</b>, and the price currency is <b>unverified</b>: do not compare economic sizes across transactions.",
+ "Code P <b>does not certify</b> a discretionary open-market purchase; it may reflect plans or other mechanisms. Hence <i>candidates</i>, not confirmed purchases.",
+ "Coverage: <b>349 of 5,061 memberships (6.90%)</b>, covering 200 issuers. A stock with no candidate does <b>not mean zero insider transactions</b>: it means no candidate was selected, or there is no coverage.",
+ "No independent coverage of Canada, Australia or Europe: this is an SEC (US) lab.",
+ "Period: quarters <b>2023Q1–2026Q3</b>, closed <b>30 September 2026</b>. It is not recent information in any operational sense."]],
+ ["h","Candidate levels"],
+ ["t","Two levels based on the reported transaction",["Level","Meaning"],[
+  ["Direct candidate","A directly reported acquisition whose exact nature has not yet been verified"],
+  ["Market reference — review","A transaction whose documentation contains a reference to the open market and is pending review"]]],
+ ["h","The four views"],
+ ["ol",["<b>Scanner:</b> candidate list with universe and age filters.",
+ "<b>30-day clusters:</b> groupings of transactions close in time, counting <b>distinct filers and filings</b> (several insiders buying at once is not the same as one buying several times).",
+ "<b>Structural divergence:</b> candidates in stocks whose current structure is weak, or the reverse. It requires a specific universe and uses <b>current, provisional</b> technical context — not the context when the trade happened.",
+ "<b>Short-interest cross:</b> candidates where declared shorts also exist, only where <b>FINRA</b> short-interest data exists for that stock. Also with a specific universe, provisional current context and a default age limit of <b>180 days</b>."]],
+ ["warn","Context is not contemporaneous",["In the divergence and cross views, the structure you see is <b>today's</b>, not the insider's trade date, which may be months ago. It answers “is this stock, where an insider bought, still weak?”, not what the insider was seeing."]]]},
+
+{id:"investigacion",t:"Research",s:"Historical studies and event analysis",
+ b:[["p","In the public copy, the Research area contains two things: the <b>Automatic report</b> and the <b>Watchlist</b> (chapter 14). It includes no historical-study library and no precomputed integral reports per universe; if you see those mentioned on the website, they are separate publications, not terminal screens."],
+ ["h","Automatic report"],
+ ["p","Generates a summary of the current snapshot: universe states, mean returns, structure (breadth and signed volume), 4-week radar, rotation versus MSCI ACWI, data coverage and methodology notes. <b>Regenerating it downloads no new data</b>: it works on the same exported snapshot. For a new snapshot, download the updated terminal from GitHub."],
+ ["h","Event analysis: only two pieces"],
+ ["ul",["The Short interest lab's <b>recovery study</b> (tool 5): returns in the weeks after correction-with-repair episodes, with its N and suppression of very small samples. It is a <b>descriptive</b> historical study: not a tradable or predictive backtest.",
+ "The <b>historical response by macro regime</b>: how universes behaved <i>in the same weeks</i> as each regime. It is contemporaneous and <b>does not measure returns after</b> the regime, so it is not a positioning rule."]],
+ ["note","How to cite the terminal",["If you share a screenshot or a figure, cite the snapshot date and universe: “breadth 62% (160 valid stocks), snapshot 25-Dec-2026”. A figure without a date or denominator cannot be verified or compared."]]]},
+
+{id:"watchlist",t:"Watchlist",s:"Creating and managing watchlists",
+ b:[["p","The Watchlist is <b>your</b> follow list inside the public terminal. It is created and managed in your browser:"],
+ ["ul",["<b>Add</b> from ranking lists or from the stock card. The add search is by <b>exact listing + universe</b>: you choose the exchange listing and the universe you want to follow it in.",
+ "A <b>personal note</b> of up to <b>240 characters</b> per stock; maximum <b>500</b> stocks on the list.",
+ "<b>Edit the note or delete</b> a stock, with confirmation on deletion.",
+ "The table shows each stock's technical structure and, where available, its short-interest data."]],
+ ["h","Where it is stored (and where it is not)"],
+ ["p","The list is stored <b>only in your browser's local storage (localStorage)</b>. It does not live inside the HTML file, is not sent to any server and does not sync across devices. There is no export, import or Watchlist alerts either."],
+ ["ul",["Using the <b>same browser and the same file path</b> helps keep it across weekly snapshots, but it is <b>not guaranteed</b>: clearing browser data, or changing folder or browser, can erase it.",
+ "The same listing <b>cannot be followed in two universes at once</b>: pick the universe that best represents your thesis and follow its ranking and relative strength there."]],
+ ["ex","Recommended use",["Write the reason and the level that would change your reading in the note: “Early repair; if volume participation turns against it, I stop following it”. The Watchlist works as a decision diary, not a ticker collection."]]]},
+
+{id:"glosario",t:"Glossary",s:"Definitions, formulas and examples",
+ b:[["t","Terminal terms",["Term","Definition and formula","Example"],[
+  ["<b>MA200</b>","200-day moving average; underlying-trend reference.","Price 110, MA200 100 → distance +10%."],
+  ["<b>MA200 distance</b>","(close ÷ MA200 − 1) × 100. Positive above the average.","−25% = trading 25% below its average."],
+  ["<b>Breadth</b>","% of valid stocks above their MA200.","80 of 160 valid → 50%."],
+  ["<b>Signed volume (stock)</b>","Individual indicator (−100% to +100%) of how recent volume is distributed according to price direction. Not net flow or net buying.","+40%: volume mainly accompanies rises."],
+  ["<b>Positive signed volume (universe)</b>","% of valid stocks whose individual indicator is positive. Participation, not flow.","70% = 7 of 10 stocks favorable."],
+  ["<b>RS 1W / 4W</b>","Relative return versus the terminal's reference.","RS4W +6%: beats the reference over 4W."],
+  ["<b>DD 52W</b>","(close ÷ highest 52W close − 1) × 100.","−50%: half its best close of the year."],
+  ["<b>Relative volume</b>","Recent activity versus the usual level, as a multiple (×).","2× = twice the usual activity."],
+  ["<b>Weekly ranking</b>","Rank by 1-week return within the universe.","No. 1 = rose most this week."],
+  ["<b>Global ranking</b>","Composite relative strength across several horizons; lower rank = more consistent leadership.","A global No. 3 leads more consistently than a No. 40."],
+  ["<b>Mean return</b>","Simple average of weekly returns; not an index.","+10,+2,−1,−3 → mean +2%."],
+  ["<b>DTC</b>","Shares short ÷ average daily volume.","2M ÷ 0.4M = 5 days."],
+  ["<b>Δ (percentage points)</b>","Change in a percentage, in points, not %.","Breadth 40%→52%: Δ +12 pp."],
+  ["<b>Membership</b>","One stock inside one universe; a stock can have several.","3 universes = 3 memberships."],
+  ["<b>—</b>","Missing data. Never means zero.","No history → global ranking —."]]],
+ ["p","This glossary collects definitions and the conventional formulas (MA200, breadth, drawdown, mean return, DTC). The terminal's own indicators are defined by their meaning and interpretation, without detailing their internal construction. Where the interface does not specify a detail —moving-average type, price adjustments or the exact RS reference— this manual says so explicitly in the relevant chapter instead of inventing it."],
+ ["h","Dates, coverage and limitations (closing)"],
+ ["t","Summary of the documented snapshot",["Block","Date / coverage"],[
+  ["Technical","Week closed 25-Dec-2026 · 19 overlapping universes"],
+  ["Shorts","FINRA/CIRO 15-Dec-2026 · ASIC 18-Dec-2026 · short % ASIC only"],
+  ["COT / ECB","COT report 21-Dec-2026 · ECB 24-Dec-2026, 9 euro-based pairs"],
+  ["Macro Lab","Captured 27-Dec-2026 · series through 16/22/24 Dec by series"],
+  ["Insiders","SEC Form 4 code P · 2023Q1–2026Q3 · closed 30-Sep-2026 · 349/5,061 memberships"]]],
+ ["ul",["Read-only snapshot, no real time; downloading a new copy does not update the old one.",
+ "No recommendations, no complete fundamentals, no portfolio or calendar, no promised CSV/XLSX export.",
+ "Unreported means unknown, not zero; denominators rule.",
+ "Correlations and event studies describe the past of today's basket; they do not predict and are not tradable backtests.",
+ "The Watchlist lives only in your browser."]],
+ ["note","The golden rule",["Breadth and signed volume, together, with their date and denominator, stating what level would change the reading. If a conclusion cannot be expressed that way, the terminal probably does not support it."]]]}
+];
+var lang="es", DATA={es:ES,en:EN};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function strip(s){var d=document.createElement("div");d.innerHTML=s;return d.textContent||"";}
+function blockHTML(b){
+  var k=b[0];
+  if(k==="p")return "<p>"+b[1]+"</p>";
+  if(k==="h")return "<h3>"+b[1]+"</h3>";
+  if(k==="ul"||k==="ol")return "<"+k+">"+b[1].map(function(x){return "<li>"+x+"</li>";}).join("")+"</"+k+">";
+  if(k==="note"||k==="warn"||k==="ex"){
+    var cls=k==="ex"?"example":k;
+    return "<div class='"+cls+"'><strong>"+b[1]+"</strong><p>"+b[2]+"</p></div>";}
+  if(k==="f")return "<div class='formula'><span class='lbl'>"+UI[lang].formula+"</span>"+esc(b[1])+"</div>";
+  if(k==="u")return "<ul class='universes'>"+UNIVERSES.map(function(u){return "<li>"+u+"</li>";}).join("")+"</ul>";
+  if(k==="t"){
+    var heads=b[2],rows=b[3];
+    var h="<div class='tblwrap'><table><caption>"+b[1]+"</caption><thead><tr>"+
+      heads.map(function(x){return "<th>"+x+"</th>";}).join("")+"</tr></thead><tbody>";
+    rows.forEach(function(r){h+="<tr>"+r.map(function(c,i){
+      return "<td data-label='"+esc(strip(heads[i]||""))+"'>"+c+"</td>";}).join("")+"</tr>";});
+    return h+"</tbody></table></div>";}
+  return "";
+}
+function render(){
+  var u=UI[lang],chapters=DATA[lang];
+  document.documentElement.lang=lang;
+  document.title=u.h1+" — Structural Alpha Terminal";
+  document.getElementById("brand-sub").textContent=u.brand;
+  var s=document.getElementById("search");s.placeholder=u.search;s.setAttribute("aria-label",u.search);
+  document.getElementById("download").textContent="⬇ "+u.dl;
+  document.getElementById("toc-title").textContent=u.toc;
+  document.getElementById("totop").textContent=u.top;
+  document.getElementById("btn-es").setAttribute("aria-pressed",lang==="es");
+  document.getElementById("btn-en").setAttribute("aria-pressed",lang==="en");
+  document.getElementById("hero").innerHTML=
+    "<p class='kicker'>"+u.kicker+"</p><h1>"+u.h1+"</h1><p class='lede'>"+u.lede+"</p>"+
+    "<ul class='chips'>"+u.chips.map(function(c){return "<li><b>"+c[0]+":</b> "+c[1]+"</li>";}).join("")+"</ul>"+
+    "<div class='steps'>"+u.steps.map(function(st,i){
+      return "<div class='step'><div class='n'>"+(i+1)+"</div><strong>"+st[0].replace(/^\d+ · /,"")+"</strong><p>"+st[1]+"</p></div>";}).join("")+"</div>";
+  document.getElementById("toc").innerHTML=chapters.map(function(c,i){
+    return "<li><a href='#"+c.id+"' data-toc='"+c.id+"'><span class='num'>"+(i+1)+"</span><span>"+c.t+"</span></a></li>";}).join("");
+  document.getElementById("main").innerHTML=chapters.map(function(c,i){
+    return "<section class='chapter' id='"+c.id+"'><div class='ch-head'><div class='ch-num'>"+(i+1)+"</div>"+
+      "<div><h2>"+c.t+"</h2><p class='ch-sub'>"+c.s+"</p></div></div>"+
+      c.b.map(blockHTML).join("")+"</section>";}).join("");
+  document.getElementById("footer").textContent=u.foot;
+  hideResults();
+}
+function setLang(l){if(l!==lang){lang=l;render();}}
+document.getElementById("btn-es").addEventListener("click",function(){setLang("es");});
+document.getElementById("btn-en").addEventListener("click",function(){setLang("en");});
+
+/* search */
+var searchEl=document.getElementById("search"),resEl=document.getElementById("results");
+function hideResults(){resEl.hidden=true;resEl.innerHTML="";}
+function flatText(x){
+  if(typeof x==="string")return strip(x);
+  if(Array.isArray(x))return x.map(flatText).join(" ");
+  return "";
+}
+function chapterText(c){
+  return c.t+" "+c.s+" "+c.b.map(function(b){
+    if(b[0]==="u")return UNIVERSES.join(" ");
+    return flatText(b.slice(1));}).join(" ");
+}
+function doSearch(){
+  var q=searchEl.value.trim().toLowerCase();
+  if(q.length<2){hideResults();return;}
+  var hits=[];
+  DATA[lang].forEach(function(c,i){
+    var txt=chapterText(c),low=txt.toLowerCase(),idx=low.indexOf(q);
+    if(idx>=0){
+      var start=Math.max(0,idx-60);
+      hits.push({c:c,i:i,snip:(start>0?"…":"")+txt.slice(start,idx+q.length+80)+"…"});
+    }});
+  if(!hits.length){resEl.innerHTML="<div class='none'>"+UI[lang].noRes+"</div>";resEl.hidden=false;return;}
+  resEl.innerHTML=hits.map(function(h){
+    return "<button type='button' data-go='"+h.c.id+"'><span class='r-title'>"+(h.i+1)+" · "+h.c.t+
+      "</span><span class='r-snip'>"+esc(h.snip)+"</span></button>";}).join("");
+  resEl.hidden=false;
+  Array.prototype.forEach.call(resEl.querySelectorAll("[data-go]"),function(btn){
+    btn.addEventListener("click",function(){
+      hideResults();
+      var target=document.getElementById(btn.getAttribute("data-go"));
+      if(target){target.scrollIntoView({behavior:"smooth",block:"start"});highlight(target,q);}
+    });});
+}
+function highlight(section,q){
+  Array.prototype.forEach.call(section.querySelectorAll("mark"),function(m){
+    m.replaceWith(document.createTextNode(m.textContent));});
+  var walker=document.createTreeWalker(section,NodeFilter.SHOW_TEXT),nodes=[],n;
+  while((n=walker.nextNode())){if(n.nodeValue.toLowerCase().indexOf(q)>=0)nodes.push(n);}
+  nodes.slice(0,30).forEach(function(node){
+    var i=node.nodeValue.toLowerCase().indexOf(q);
+    var mark=document.createElement("mark");
+    mark.textContent=node.nodeValue.slice(i,i+q.length);
+    var after=document.createTextNode(node.nodeValue.slice(i+q.length));
+    node.nodeValue=node.nodeValue.slice(0,i);
+    node.parentNode.insertBefore(after,node.nextSibling);
+    node.parentNode.insertBefore(mark,after);
+  });
+}
+searchEl.addEventListener("input",doSearch);
+document.addEventListener("click",function(e){
+  if(!resEl.contains(e.target)&&e.target!==searchEl)hideResults();});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")hideResults();
+  if(e.key==="/"&&document.activeElement!==searchEl&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    e.preventDefault();searchEl.focus();}});
+
+/* download standalone copy */
+document.getElementById("download").addEventListener("click",function(){
+  hideResults();
+  var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=lang==="es"?"StructuralAlphaTerminal-Manual-ES-EN.html":"StructuralAlphaTerminal-Manual-EN-ES.html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+});
+
+/* back to top + active toc */
+var totop=document.getElementById("totop");
+totop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+window.addEventListener("scroll",function(){
+  totop.classList.toggle("show",window.scrollY>700);
+  var current=null;
+  DATA[lang].forEach(function(c){
+    var el=document.getElementById(c.id);
+    if(el&&el.getBoundingClientRect().top<160)current=c.id;});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-toc]"),function(a){
+    a.classList.toggle("active",a.getAttribute("data-toc")===current);});
+},{passive:true});
+render();
+</script>
+</body>
+</html>
