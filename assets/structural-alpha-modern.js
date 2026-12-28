@@ -27,6 +27,7 @@
     '<a href="' + home + '#research">Research library</a>' +
     '<a class="sa-hide-mobile" href="' + up + 'methodology.html">Methodology</a>' +
     '<a class="sa-nav-terminal" href="https://github.com/BroadLuis/structural-alpha-research/releases/download/terminal-latest/StructuralAlphaTerminal-PUBLIC-SHORTS-EN-ES.html" aria-label="Download terminal">Download<span class="sa-terminal-word"> terminal</span></a>' +
+    '<a class="sa-nav-manual" href="https://structuralalpharesearch.net/manual/" aria-label="Terminal manual">Manual</a>' +
     '<a href="https://x.com/BroadLuis" target="_blank" rel="noopener noreferrer">@BroadLuis</a>' +
     '<button type="button" class="sa-theme-btn" id="sa-theme-btn" aria-label="Toggle color theme">Theme</button>' +
     "</nav>";
@@ -40,6 +41,7 @@
     '<a href="' + home + '#market-hubs">Universes</a>' +
     '<a href="' + home + '#research">Library</a>' +
     '<a class="sa-nav-terminal" href="https://github.com/BroadLuis/structural-alpha-research/releases/download/terminal-latest/StructuralAlphaTerminal-PUBLIC-SHORTS-EN-ES.html" aria-label="Download terminal">Download</a>' +
+    '<a class="sa-nav-manual" href="https://structuralalpharesearch.net/manual/" aria-label="Terminal manual">Manual</a>' +
     '<a href="https://x.com/BroadLuis" target="_blank" rel="noopener noreferrer">X</a>';
   document.body.appendChild(bottom);
 

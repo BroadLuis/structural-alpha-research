@@ -148,6 +148,9 @@ header .top{display:none!important}
 /* Public terminal prominence */
 .sa-topbar nav a.sa-nav-terminal,.sa-bottomnav a.sa-nav-terminal{background:linear-gradient(180deg,#c9a45c,#a58147);color:#fff!important;padding:7px 15px;border-radius:999px;font-weight:800;box-shadow:0 4px 14px rgba(165,129,71,.35)}
 .sa-topbar nav a.sa-nav-terminal:hover,.sa-bottomnav a.sa-nav-terminal:hover{color:#fff!important;text-decoration:none;filter:brightness(1.07)}
+.sa-topbar nav a.sa-nav-manual,.sa-bottomnav a.sa-nav-manual{border:1px solid var(--sa-gold);border-radius:999px;padding:6px 12px;font-weight:750;white-space:nowrap}
+.sa-topbar nav a.sa-nav-manual:hover,.sa-bottomnav a.sa-nav-manual:hover{text-decoration:none;background:#efe6d2}
+[data-theme="dark"] .sa-topbar nav a.sa-nav-manual:hover,[data-theme="dark"] .sa-bottomnav a.sa-nav-manual:hover{background:#3a342a}
 .sa-terminal-card{margin:26px auto;max-width:1120px;border:1px solid #a58147;border-radius:20px;padding:30px 34px;background:linear-gradient(135deg,rgba(165,129,71,.16),rgba(165,129,71,.04) 55%,transparent);box-shadow:0 14px 36px rgba(60,48,25,.14)}
 .sa-terminal-card .eyebrow{color:#a58147;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:800;margin:0 0 8px}
 .sa-terminal-card h2{margin:0 0 10px;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.12}
@@ -204,8 +207,9 @@ html:not([data-theme="dark"]) input::placeholder,html:not([data-theme="dark"]) t
     min-height:36px;padding:6px 11px;font-size:.82rem;white-space:nowrap}
   .sa-terminal-word{display:none}
   .sa-topbar .sa-theme-btn{padding:5px 9px}
-  .sa-bottomnav a{display:flex;align-items:center;justify-content:center;min-height:44px}
+  .sa-bottomnav a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:.72rem}
   .sa-bottomnav a.sa-nav-terminal{margin:0 2px;padding:6px 4px;font-size:.8rem}
+  .sa-bottomnav a.sa-nav-manual{margin:0 2px;padding:6px 2px}
 }
 @media(max-width:380px){
   .sa-brand-name{display:none}
