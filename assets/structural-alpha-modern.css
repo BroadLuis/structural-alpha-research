@@ -214,3 +214,12 @@ html:not([data-theme="dark"]) input::placeholder,html:not([data-theme="dark"]) t
 @media(max-width:380px){
   .sa-brand-name{display:none}
 }
+
+/* ---- Desktop/mobile terminal downloads (2026-12-29) ---- */
+.sa-topbar nav a.sa-nav-terminal-mobile,.sa-panel-download-mobile{display:none!important}
+@media(max-width:720px){
+  .sa-topbar nav a.sa-nav-terminal-desktop,.sa-panel-download-desktop{display:none!important}
+  .sa-topbar nav a.sa-nav-terminal-mobile{display:inline-flex!important;align-items:center;min-height:36px;padding:6px 11px;font-size:.82rem;white-space:nowrap}
+  .sa-panel-download-mobile{display:inline!important}
+  .sa-bottomnav a.sa-nav-terminal-mobile{margin:0 2px;padding:6px 4px;font-size:.72rem;line-height:1.1}
+}
