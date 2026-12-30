@@ -26,7 +26,7 @@
     '<a class="sa-hide-mobile" href="' + home + '#market-perspectives">Perspectives</a>' +
     '<a href="' + home + '#research">Research library</a>' +
     '<a class="sa-hide-mobile" href="' + up + 'methodology.html">Methodology</a>' +
-    '<a class="sa-nav-terminal sa-nav-terminal-desktop" href="https://github.com/BroadLuis/structural-alpha-research/releases/download/terminal-latest/StructuralAlphaTerminal-PUBLIC-SHORTS-EN-ES.html" aria-label="Download terminal">Download<span class="sa-terminal-word"> terminal</span></a>' +
+    '<a class="sa-nav-terminal sa-nav-terminal-desktop" href="https://github.com/BroadLuis/structural-alpha-research/releases/download/terminal-latest/StructuralAlphaTerminal-APP-EN-ES.html" aria-label="Download terminal">Download<span class="sa-terminal-word"> terminal</span></a>' +
     '<a class="sa-nav-terminal sa-nav-terminal-mobile" href="https://structural-alpha-terminal-pwa.pages.dev/" aria-label="Open mobile app">Open mobile app</a>' +
     '<a class="sa-nav-manual" href="https://structuralalpharesearch.net/manual/" aria-label="Terminal manual">Manual</a>' +
     '<a href="https://x.com/BroadLuis" target="_blank" rel="noopener noreferrer">@BroadLuis</a>' +
