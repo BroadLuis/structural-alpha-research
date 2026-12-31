@@ -125,6 +125,22 @@
       "positive_signed_volume_pct": 54.86,
       "breadth_change_2w_pp": 8.33,
       "signed_volume_change_2w_pp": 12.86
+    },
+    {
+      "name": "Australian miners ASX",
+      "hub": "perspectives/2026-12-30-australian-miners-canary-mining-cycle/index.html",
+      "source": "perspectives/2026-12-30-australian-miners-canary-mining-cycle/index.html",
+      "source_label": "Latest article →",
+      "above_ma200_pct": 32.18,
+      "positive_signed_volume_pct": 65.52
+    },
+    {
+      "name": "Semiconductors",
+      "hub": "perspectives/2026-12-25-global-market-scanner/index.html",
+      "source": "perspectives/2026-12-25-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 24.24,
+      "positive_signed_volume_pct": 75.76
     }
   ]
 }
