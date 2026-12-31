@@ -268,12 +268,13 @@ Las dos magnitudes de entrada son:
 - **Amplitud (breadth):** porcentaje de valores del universo con dato válido que cotizan sobre su media móvil simple de 200 sesiones (MA200).
 - **Volumen firmado positivo (positive signed volume):** porcentaje de valores del universo con dato válido cuyo saldo de volumen firmado a 20 sesiones es positivo.
 
-Los cuatro estados posibles, con su denominación pública en inglés, son:
+Los cinco estados posibles, con su denominación pública en inglés, son:
 
 1. **Confirmed uptrend** (tendencia confirmada): amplitud igual o superior al 50 % **y** volumen firmado positivo igual o superior al 55 %.
-2. **Early repair** (reparación temprana): amplitud inferior al 35 % **y** volumen firmado positivo igual o superior al 55 %.
-3. **Deterioration** (deterioro): volumen firmado positivo inferior al 45 %, **o** amplitud igual o superior al 50 % con volumen firmado positivo inferior al 50 %.
-4. **No clear signal** (sin señal clara): cualquier otra combinación.
+2. **Repair in progress** (reparación en curso): solo dentro de combinaciones antes clasificadas como sin señal clara; amplitud igual o superior al 35 % e inferior al 50 %, volumen firmado positivo igual o superior al 50 %, amplitud en aumento frente a dos semanas atrás y volumen firmado positivo en aumento de al menos 5 puntos porcentuales frente a dos semanas atrás. Estado descriptivo, no recomendación.
+3. **Early repair** (reparación temprana): amplitud inferior al 35 % **y** volumen firmado positivo igual o superior al 55 %.
+4. **Deterioration** (deterioro): volumen firmado positivo inferior al 45 %, **o** amplitud igual o superior al 50 % con volumen firmado positivo inferior al 50 %.
+5. **No clear signal** (sin señal clara): cualquier otra combinación.
 
 Normas de uso en los estudios:
 

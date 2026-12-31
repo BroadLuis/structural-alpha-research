@@ -136,11 +136,13 @@ header .top{display:none!important}
 .sa-state::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 .sa-state-confirmed{color:#2e6b34;border-color:#2e6b34}
 .sa-state-repair{color:var(--sa-gold-dark);border-color:var(--sa-gold)}
+.sa-state-repair-progress{color:#1f6f5b;border-color:#2f8f76}
 .sa-state-deterioration{color:#9c3a2e;border-color:#9c3a2e}
 .sa-state-neutral{color:var(--sa-graphite);border-color:#9a958a}
 [data-theme="dark"] .sa-state{background:#242019}
 [data-theme="dark"] .sa-state-confirmed{color:#8fce97;border-color:#8fce97}
 [data-theme="dark"] .sa-state-repair{color:#e1c28c;border-color:#a58147}
+[data-theme="dark"] .sa-state-repair-progress{color:#7fd1b9;border-color:#2f8f76}
 [data-theme="dark"] .sa-state-deterioration{color:#e8a08f;border-color:#e8a08f}
 [data-theme="dark"] .sa-state-neutral{color:#c6b8a2;border-color:#8a8172}
 .sa-panel-foot a{color:inherit;font-weight:650}

@@ -199,11 +199,12 @@
      Confirmed uptrend: breadth >= 50% and signed volume >= 55%.
      Early repair: breadth < 35% and signed volume >= 55%.
      Deterioration: signed volume < 45%, or breadth >= 50% with volume < 50%.
-     Otherwise: No clear signal. Computed here, never edited by hand. */
-  function readingState(ma, vol) {
+     Repair in progress (only within former No clear signal): breadth >= 35% and < 50%, signed volume >= 50%, breadth up versus two weeks earlier and signed volume up at least 5pp versus two weeks earlier. Otherwise: No clear signal. Descriptive, not a recommendation. */
+  function readingState(ma, vol, maChange2w, volChange2w) {
     if (ma >= 50 && vol >= 55) return ["confirmed", "Confirmed uptrend"];
     if (ma < 35 && vol >= 55) return ["repair", "Early repair"];
     if (vol < 45 || (ma >= 50 && vol < 50)) return ["deterioration", "Deterioration"];
+    if (ma >= 35 && ma < 50 && vol >= 50 && maChange2w > 0 && volChange2w >= 5) return ["repair-progress", "Repair in progress"];
     return ["neutral", "No clear signal"];
   }
   var panelGrid = document.getElementById("breadth-panel-grid");
@@ -223,7 +224,7 @@
           ma = Math.max(0, Math.min(100, ma)); vol = Math.max(0, Math.min(100, vol));
           return '<article class="sa-uni"><h3><a href="' + esc(u.hub || "#") + '">' + esc(u.name) + "</a></h3>" +
             '<span class="sa-uni-date">Data through ' + esc(data.data_through || "") + "</span><br>" +
-            '<span class="sa-state sa-state-' + readingState(ma, vol)[0] + '">' + readingState(ma, vol)[1] + "</span>" +
+            '<span class="sa-state sa-state-' + readingState(ma, vol, u.breadth_change_2w_pp, u.signed_volume_change_2w_pp)[0] + '">' + readingState(ma, vol, u.breadth_change_2w_pp, u.signed_volume_change_2w_pp)[1] + "</span>" +
             '<div class="sa-metric"><div class="sa-metric-head"><span>Above MA200</span><strong>' + ma.toFixed(2) + "%</strong></div>" +
             '<div class="sa-bar"><i style="width:' + ma.toFixed(2) + '%"></i></div></div>' +
             '<div class="sa-metric"><div class="sa-metric-head"><span>Positive signed volume</span><strong>' + vol.toFixed(2) + "%</strong></div>" +
