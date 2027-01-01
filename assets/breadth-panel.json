@@ -8,139 +8,167 @@
     "no_clear_signal": "all other combinations",
     "note": "Descriptive states, not recommendations. Rules are published for readers at methodology.html#reading-states."
   },
-  "data_through": "Dec 25, 2026",
+  "data_through": "Jan 1, 2027",
   "universes": [
     {
       "name": "Gold miners GDX–GDXJ",
       "hub": "gdx-gdxj/",
-      "source": "studies/2026-12-19-gdx-gdxj/index.html",
-      "source_label": "Latest study →",
-      "above_ma200_pct": 22.22,
-      "positive_signed_volume_pct": 64.14
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 18.75,
+      "positive_signed_volume_pct": 47.5862069,
+      "breadth_change_2w_pp": -3.47222222,
+      "signed_volume_change_2w_pp": -18.62068966
     },
     {
       "name": "Silver miners SIL–SILJ",
       "hub": "sil-silj/",
-      "source": "studies/2026-12-19-sil-silj/index.html",
-      "source_label": "Latest study →",
-      "above_ma200_pct": 10.31,
-      "positive_signed_volume_pct": 55.1
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 11.45833333,
+      "positive_signed_volume_pct": 41.2371134,
+      "breadth_change_2w_pp": -1.04166667,
+      "signed_volume_change_2w_pp": -16.49484536
     },
     {
       "name": "Copper COPX–COPJ",
       "hub": "copper/",
-      "source": "studies/2026-12-21-copper/index.html",
-      "source_label": "Latest study →",
-      "above_ma200_pct": 10.1,
-      "positive_signed_volume_pct": 57.0
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 13.13131313,
+      "positive_signed_volume_pct": 48.0,
+      "breadth_change_2w_pp": 3.13131313,
+      "signed_volume_change_2w_pp": -8.43564356
     },
     {
       "name": "Lithium",
-      "hub": "perspectives/2026-12-19-global-market-scanner/index.html",
-      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "hub": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 3.7,
-      "positive_signed_volume_pct": 66.67
+      "above_ma200_pct": 0.0,
+      "positive_signed_volume_pct": 51.85185185,
+      "breadth_change_2w_pp": 0.0,
+      "signed_volume_change_2w_pp": -3.7037037
     },
     {
       "name": "Uranium",
       "hub": "uranium/",
-      "source": "studies/2026-12-19-uranium/index.html",
-      "source_label": "Latest study →",
-      "above_ma200_pct": 15.07,
-      "positive_signed_volume_pct": 67.57
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 16.66666667,
+      "positive_signed_volume_pct": 49.31506849,
+      "breadth_change_2w_pp": 0.66666667,
+      "signed_volume_change_2w_pp": -17.79019466
     },
     {
       "name": "Energy",
       "hub": "energy/",
-      "source": "studies/2026-12-19-energy/index.html",
-      "source_label": "Latest study →",
-      "above_ma200_pct": 33.16,
-      "positive_signed_volume_pct": 79.9
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 33.67875648,
+      "positive_signed_volume_pct": 58.24742268,
+      "breadth_change_2w_pp": 9.84455959,
+      "signed_volume_change_2w_pp": -10.82474227
     },
     {
       "name": "Junior miners",
       "hub": "junior/",
-      "source": "studies/2026-12-19-junior/index.html",
-      "source_label": "Latest study →",
-      "above_ma200_pct": 12.26,
-      "positive_signed_volume_pct": 47.07
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 10.99137931,
+      "positive_signed_volume_pct": 39.445629,
+      "breadth_change_2w_pp": 0.4428561,
+      "signed_volume_change_2w_pp": -10.2412186
     },
     {
       "name": "US Banks",
       "hub": "us-banks/",
-      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 1.35,
-      "positive_signed_volume_pct": 5.41
+      "above_ma200_pct": 1.35135135,
+      "positive_signed_volume_pct": 1.35135135,
+      "breadth_change_2w_pp": 0.0,
+      "signed_volume_change_2w_pp": 0.0
     },
     {
       "name": "MSCI ACWI global",
       "hub": "msci-acwi/",
-      "source": "perspectives/2026-12-19-msci-acwi/index.html",
-      "source_label": "Latest study →",
-      "above_ma200_pct": 50.14,
-      "positive_signed_volume_pct": 63.77
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 49.9285374,
+      "positive_signed_volume_pct": 56.68880455,
+      "breadth_change_2w_pp": 3.40472787,
+      "signed_volume_change_2w_pp": -4.28796169
     },
     {
       "name": "S&P 500",
       "hub": "sp500/",
-      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 57.11,
-      "positive_signed_volume_pct": 58.96
+      "above_ma200_pct": 49.8997996,
+      "positive_signed_volume_pct": 47.41035857,
+      "breadth_change_2w_pp": 0.2004008,
+      "signed_volume_change_2w_pp": -10.55776892
     },
     {
       "name": "Nasdaq 100",
       "hub": "nasdaq100/",
-      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 53.54,
-      "positive_signed_volume_pct": 67.65
+      "above_ma200_pct": 48.48484848,
+      "positive_signed_volume_pct": 48.03921569,
+      "breadth_change_2w_pp": -1.01010101,
+      "signed_volume_change_2w_pp": -13.7254902
     },
     {
       "name": "STOXX Europe 600",
       "hub": "stoxx600/",
-      "source": "perspectives/2026-12-19-global-market-scanner/index.html",
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 64.85,
-      "positive_signed_volume_pct": 73.76
+      "above_ma200_pct": 66.17161716,
+      "positive_signed_volume_pct": 72.60726073,
+      "breadth_change_2w_pp": 7.09570957,
+      "signed_volume_change_2w_pp": 7.09570957
     },
     {
       "name": "Global Construction",
       "hub": "perspectives/2026-12-31-global-construction-real-estate-uneven-recovery/index.html",
-      "source": "perspectives/2026-12-31-global-construction-real-estate-uneven-recovery/index.html",
-      "source_label": "Latest article →",
-      "above_ma200_pct": 42.7,
-      "positive_signed_volume_pct": 63.48,
-      "breadth_change_2w_pp": 1.91,
-      "signed_volume_change_2w_pp": 22.7
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 41.01123596,
+      "positive_signed_volume_pct": 54.49438202,
+      "breadth_change_2w_pp": 1.68539326,
+      "signed_volume_change_2w_pp": 0.0
     },
     {
       "name": "Global Real Estate",
       "hub": "perspectives/2026-12-31-global-construction-real-estate-uneven-recovery/index.html",
-      "source": "perspectives/2026-12-31-global-construction-real-estate-uneven-recovery/index.html",
-      "source_label": "Latest article →",
-      "above_ma200_pct": 48.56,
-      "positive_signed_volume_pct": 54.86,
-      "breadth_change_2w_pp": 8.33,
-      "signed_volume_change_2w_pp": 12.86
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 41.09195402,
+      "positive_signed_volume_pct": 52.57142857,
+      "breadth_change_2w_pp": -0.28735632,
+      "signed_volume_change_2w_pp": 0.85714286
     },
     {
       "name": "Australian miners ASX",
       "hub": "perspectives/2026-12-30-australian-miners-canary-mining-cycle/index.html",
-      "source": "perspectives/2026-12-30-australian-miners-canary-mining-cycle/index.html",
-      "source_label": "Latest article →",
-      "above_ma200_pct": 32.18,
-      "positive_signed_volume_pct": 65.52
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source_label": "Global scanner →",
+      "above_ma200_pct": 33.33333333,
+      "positive_signed_volume_pct": 56.32183908,
+      "breadth_change_2w_pp": 1.51515152,
+      "signed_volume_change_2w_pp": -12.99634274
     },
     {
       "name": "Semiconductors",
-      "hub": "perspectives/2026-12-25-global-market-scanner/index.html",
-      "source": "perspectives/2026-12-25-global-market-scanner/index.html",
+      "hub": "perspectives/2027-01-01-global-market-scanner/index.html",
+      "source": "perspectives/2027-01-01-global-market-scanner/index.html",
       "source_label": "Global scanner →",
-      "above_ma200_pct": 24.24,
-      "positive_signed_volume_pct": 75.76
+      "above_ma200_pct": 21.21212121,
+      "positive_signed_volume_pct": 51.51515152,
+      "breadth_change_2w_pp": -9.09090909,
+      "signed_volume_change_2w_pp": -18.18181818
     }
   ]
 }
